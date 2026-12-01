@@ -100,3 +100,19 @@ searchInput?.addEventListener("input", () => {
 
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
+
+// Mobile category navigation.
+const menuButton = document.querySelector(".site-header .menu");
+const categoryNavigation = document.querySelector("#category-navigation");
+if (menuButton && categoryNavigation) {
+  const setMenuOpen = open => {
+    categoryNavigation.classList.toggle("is-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  menuButton.addEventListener("click", () => setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true"));
+  categoryNavigation.addEventListener("click", event => { if (event.target.closest("a")) setMenuOpen(false); });
+  document.addEventListener("click", event => { if (!menuButton.contains(event.target) && !categoryNavigation.contains(event.target)) setMenuOpen(false); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") { setMenuOpen(false); menuButton.focus(); } });
+  window.matchMedia("(min-width:700px)").addEventListener("change", () => setMenuOpen(false));
+}
