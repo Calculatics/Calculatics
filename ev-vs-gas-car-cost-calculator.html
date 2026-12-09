@@ -1,0 +1,40 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>EV vs Gas Car Cost Calculator | Fuel Savings &amp; Break-Even | Calculatics</title>
+
+  <meta name="description" content="Compare electric and gas car energy costs, annual fuel savings and the mileage needed to recover an EV purchase price premium.">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://calculatics.com/ev-vs-gas-car-cost-calculator">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+
+  <main class="calc-page"><div class="container"><a class="backlink" href="cars">← Cars calculators</a><h1>EV vs Gas Car Cost Calculator</h1><p class="intro">Compare purchase prices and energy costs for electric and gasoline cars. Estimate how many miles you need to drive to recover a higher EV purchase price. Example inputs are illustrative, not current market prices.</p><section class="calculator"><div class="form"><label>EV purchase price ($)<input id="ev" type="number" value="35000" min="0" max="10000000" step="0.01"></label><label>Gas car purchase price ($)<input id="gas" type="number" value="30000" min="0" max="10000000" step="0.01"></label><label>Annual mileage<input id="miles" type="number" value="12000" min="0" max="1000000" step="1"></label><label>EV efficiency (miles/kWh at battery)<input id="eff" type="number" value="3.5" min="0.01" max="100" step="0.01"></label><label>Charging efficiency (%)<input id="charge" type="number" value="90" min="1" max="100" step="1"></label><label>Average electricity price ($/kWh)<input id="rate" type="number" value="0.16" min="0" max="100" step="0.01"></label><label>Gas car fuel economy (US mpg)<input id="mpg" type="number" value="30" min="0.01" max="1000" step="0.01"></label><label>Gas price ($/US gallon)<input id="fuel" type="number" value="3.5" min="0" max="100" step="0.01"></label><label>Years of ownership<input id="years" type="number" value="5" min="0" max="100" step="1"></label><p id="error" role="status"></p></div><div class="results cars-results" aria-live="polite"><div class="result-grid"><div><span>EV energy cost per mile</span><strong id="evMile">—</strong></div><div><span>Gas fuel cost per mile</span><strong id="gasMile">—</strong></div><div><span>EV annual energy cost</span><strong id="evYear">—</strong></div><div><span>Gas annual fuel cost</span><strong id="gasYear">—</strong></div><div><span>Annual energy savings with EV</span><strong id="saving">—</strong></div><div><span>EV purchase price premium</span><strong id="premium">—</strong></div><div><span>EV net savings over ownership period</span><strong id="net">—</strong></div><div><span>Energy savings over ownership period</span><strong id="maxPremium">—</strong></div><div><span>Break-even mileage</span><strong id="distance">—</strong></div></div><div class="main-result"><span>EV purchase premium payback</span><strong id="payback">—</strong></div></div></section><section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="ev-charging-cost-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>EV Charging Cost Calculator →</strong><p>Compare home and public charging and estimate charger installation payback.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="car-affordability-calculator">Car Affordability Calculator →</a><a href="auto-loan-calculator">Auto Loan Calculator →</a><a href="car-depreciation-calculator">Car Depreciation Calculator →</a></div></section><section class="info"><h2>How to compare electric and gas car running costs</h2><p>EV electricity cost per mile equals the electricity rate divided by miles per kWh and charging efficiency. Gas cost per mile equals the price per US gallon divided by miles per gallon. Multiply each by annual mileage for annual energy costs. Use battery-side EV efficiency to avoid counting charging losses twice. Enter a weighted average electricity rate if you charge at several locations.</p><h2>How many miles does an EV need to break even?</h2><p>Divide the positive EV purchase price premium by positive energy savings per mile. For example, a $5,000 premium and $0.10 per mile savings require 50,000 miles to recover. If the EV is no more expensive upfront, there is no initial premium to recover; higher EV energy costs can still erode that advantage over time.</p><h2>What costs are included?</h2><p>Net savings compare purchase prices and energy costs only. Enter comparable net purchase prices after incentives. Include any extra charger installation cost in the EV purchase price if desired. This is not a total cost of ownership estimate: financing, insurance, repairs, taxes, maintenance, resale values and future energy price changes are excluded.</p></section></div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+
+  <script>
+const ids=["ev","gas","miles","eff","charge","rate","mpg","fuel","years"],out=["evMile","gasMile","evYear","gasYear","saving","premium","net","maxPremium","distance","payback"];
+const el=id=>document.getElementById(id),money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+function calculate(){
+const inputs=ids.map(el),v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+if(inputs.some(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow)){el("error").textContent="Enter valid values in all fields.";out.forEach(id=>el(id).textContent="—");return;}
+el("error").textContent="";
+const ev=v.rate/v.eff/(v.charge/100),gas=v.fuel/v.mpg,delta=gas-ev,premium=v.ev-v.gas,annual=delta*v.miles;
+const r={evMile:money(ev),gasMile:money(gas),evYear:money(ev*v.miles),gasYear:money(gas*v.miles),saving:money(annual),premium:money(premium),net:money(annual*v.years-premium),maxPremium:money(annual*v.years),distance:premium<=0?"No upfront premium":delta>0?Math.ceil(premium/delta).toLocaleString("en-US")+" miles":"No energy-cost break-even",payback:premium<=0?"No upfront premium":annual>0?(premium/annual).toFixed(2)+" years":"No payback from savings"};
+Object.entries(r).forEach(([id,value])=>el(id).textContent=value);
+}
+ids.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>
