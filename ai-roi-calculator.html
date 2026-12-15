@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ROI Calculator | Calculatics</title><meta name="description" content="Estimate AI automation return on investment, productivity value, subscription break-even and cash savings using your own workplace assumptions.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/ai-roi-calculator">
+</head><body><header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/ai">AI calculators →</a></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="ai">← AI calculators</a><h1>AI ROI Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="people">Number of AI users<input id="people" type="number" inputmode="decimal" value="1" min="1" max="1000000" step="1"></label>
+<label for="hours">Hours saved per user per week<input id="hours" type="number" inputmode="decimal" value="3" min="0" max="168" step="0.1"></label>
+<label for="hourly">Value of productive time ($/hour)<input id="hourly" type="number" inputmode="decimal" value="50" min="0" max="100000" step="0.01"></label>
+<label for="realized">Share of saved time put to productive use (%)<input id="realized" type="number" inputmode="decimal" value="75" min="0" max="100" step="1"></label>
+<label for="weeks">Working weeks per year<input id="weeks" type="number" inputmode="decimal" value="48" min="0" max="52" step="1"></label>
+<label for="monthlyCost">Total monthly AI costs ($)<input id="monthlyCost" type="number" inputmode="decimal" value="100" min="0" max="100000000" step="0.01"></label>
+<label for="setup">One-time cash setup cost ($)<input id="setup" type="number" inputmode="decimal" value="0" min="0" max="100000000" step="0.01"></label>
+<label for="cash">Additional monthly cash savings ($)<input id="cash" type="number" inputmode="decimal" value="0" min="0" max="100000000" step="0.01"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results ai-results outlined-results" aria-live="polite"><div class="main-result"><span>Monthly net value (ongoing)</span><strong id="monthly">—</strong></div><div class="result-grid"><div><span>First-year estimated ROI</span><strong id="roi">—</strong></div>
+<div><span>First-year net value</span><strong id="annual">—</strong></div>
+<div><span>Annual productive hours saved</span><strong id="time">—</strong></div>
+<div><span>Annual value of productive time</span><strong id="timeValue">—</strong></div>
+<div><span>First-year net cash savings</span><strong id="cashNet">—</strong></div>
+<div><span>Total first-year AI costs</span><strong id="cost">—</strong></div>
+<div><span>Setup cost payback (value basis)</span><strong id="payback">—</strong></div>
+<div><span>Productive hours/month for first-year break-even</span><strong id="breakEven">—</strong></div></div></div></section>
+<p class="intro calc-description">Estimate the financial value of AI-assisted work, compare it with subscription and setup costs, and calculate the time savings needed to break even. Example inputs are illustrative.</p>
+<section class="info"><h2>How AI ROI is calculated</h2><p>Annual productive hours saved equal the number of users multiplied by weekly hours saved per user, working weeks and the share of saved time put to productive use. Multiply that by the value of productive time per hour. Add separate, measurable cash savings and subtract AI subscription, API, other ongoing costs and one-time setup costs. First-year ROI equals first-year net value divided by first-year costs, expressed as a percentage.</p>
+<h2>Time value is not the same as cash savings</h2><p>Time savings may free capacity for other work without reducing payroll. The monthly net value and first-year ROI include the estimated value of productive time. First-year net cash savings exclude that time value and include only separately entered cash savings less costs. Enter only cash savings that do not duplicate time value. If payroll savings are already entered as direct cash savings, do not also value the same hours.</p>
+<h2>Subscription and setup break-even</h2><p>First-year break-even productive hours per month equal the positive difference between average monthly first-year costs and monthly cash savings, divided by the value per hour. The setup payback estimate divides one-time setup cost by positive ongoing monthly net value; it is not necessarily cash payback.</p>
+<h2>Worked example</h2><p>One user saves three hours a week for 48 weeks, with 75% put to productive use at $50 per hour. The resulting 108 hours are valued at $5,400 a year. A $100 monthly AI cost leaves $350 per month in estimated net value and first-year ROI of 350% with no setup cost. If there is no separate cash saving, the first-year net cash effect is a $1,200 expense.</p>
+<h2>Limitations</h2><p>Enter realistic net time savings after review, correction and training. The calculation does not predict actual productivity, revenue growth or job reductions and excludes financing, tax and changes in costs or adoption. Enter any recurring extra AI costs in the total monthly cost and implementation cash expenditure in setup cost.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="ai-token-cost-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>AI Token Cost Calculator →</strong><p>Estimate AI API token costs for an application or workflow using token usage and manually entered model prices.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="roi-calculator">ROI Calculator →</a><a href="break-even-calculator">Break-Even Calculator →</a><a href="budget-calculator">Budget Calculator →</a></div></section>
+</div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const preciseMoney=n=>n===0?"$0.00":n<0.00000001?"Less than $0.00000001":n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:8});
+const model=function(v){const annualHours=v.people*v.hours*v.weeks*v.realized/100, timeValue=annualHours*v.hourly, annualCash=v.cash*12, recurringCost=v.monthlyCost*12, cost=recurringCost+v.setup, annual=timeValue+annualCash-cost, monthly=(timeValue+annualCash-recurringCost)/12, gap=Math.max(0,(cost-annualCash)/12);return {monthly:money(monthly),roi:cost>0?fmt(annual/cost*100)+"%":"Not applicable (no cost)",annual:money(annual),time:fmt(annualHours)+" hours",timeValue:money(timeValue),cashNet:money(annualCash-cost),cost:money(cost),payback:v.setup===0?"No setup cost":monthly>0?fmt(v.setup/monthly)+" months":"No value-based payback",breakEven:gap===0?"0 hours":v.hourly>0?fmt(gap/v.hourly)+" hours":"Not possible at $0/hour"};};
+const fields=["people","hours","hourly","realized","weeks","monthlyCost","setup","cash"];
+const outputs=["monthly","roi","annual","time","timeValue","cashNet","cost","payback","breakEven"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){el("error").textContent="Enter valid values within the allowed ranges.";outputs.forEach(id=>el(id).textContent="—");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ 
+ el("error").textContent="";
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>

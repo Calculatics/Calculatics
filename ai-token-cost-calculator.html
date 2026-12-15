@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Token Cost Calculator | Calculatics</title><meta name="description" content="Calculate AI API costs per request, per day and per month using input, cached input and output token counts and your own rates per million tokens.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/ai-token-cost-calculator">
+</head><body><header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/ai">AI calculators →</a></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="ai">← AI calculators</a><h1>AI Token Cost Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="inputTokens">Input tokens per request (total)<input id="inputTokens" type="number" inputmode="decimal" value="2000" min="0" max="10000000" step="1"></label>
+<label for="cachedTokens">Cached input tokens (included above)<input id="cachedTokens" type="number" inputmode="decimal" value="0" min="0" max="10000000" step="1"></label>
+<label for="outputTokens">Output tokens per request<input id="outputTokens" type="number" inputmode="decimal" value="500" min="0" max="10000000" step="1"></label>
+<label for="inputPrice">Standard input price ($ per 1M tokens)<input id="inputPrice" type="number" inputmode="decimal" value="2" min="0" max="100000" step="0.000001"></label>
+<label for="cachedPrice">Cached input price ($ per 1M tokens)<input id="cachedPrice" type="number" inputmode="decimal" value="0.5" min="0" max="100000" step="0.000001"></label>
+<label for="outputPrice">Output price ($ per 1M tokens)<input id="outputPrice" type="number" inputmode="decimal" value="8" min="0" max="100000" step="0.000001"></label>
+<label for="requests">Requests per active day<input id="requests" type="number" inputmode="decimal" value="1000" min="0" max="100000000" step="1"></label>
+<label for="days">Active days per month<input id="days" type="number" inputmode="decimal" value="30" min="0" max="31" step="1"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results ai-results outlined-results" aria-live="polite"><div class="main-result"><span>Estimated monthly token cost</span><strong id="month">—</strong></div><div class="result-grid"><div><span>Cost per request</span><strong id="request">—</strong></div>
+<div><span>Cost per active day</span><strong id="daily">—</strong></div>
+<div><span>Estimated annual token cost</span><strong id="annual">—</strong></div>
+<div><span>Requests per month</span><strong id="reqMonth">—</strong></div>
+<div><span>Monthly total input tokens</span><strong id="inputMonth">—</strong></div>
+<div><span>Monthly output tokens</span><strong id="outputMonth">—</strong></div>
+<div><span>Monthly input cost (incl. cached)</span><strong id="inputCost">—</strong></div>
+<div><span>Monthly output cost</span><strong id="outputCost">—</strong></div></div></div></section>
+<p class="intro calc-description">Estimate AI API token costs for an application or workflow using token usage and manually entered model prices. Example inputs are illustrative.</p>
+<section class="info"><h2>How AI token costs are calculated</h2><p>Subtract the cached token count from the total input token count to get standard input tokens. Multiply standard input, cached input and output tokens by their respective price per million, then divide each by one million. Add these amounts for the estimated cost per request. Multiply by requests per active day and active days per month to estimate monthly spending. Annual cost assumes the same monthly usage for 12 months.</p>
+<h2>Worked example</h2><p>An API request with 2,000 standard input tokens at $2 per million and 500 output tokens at $8 per million costs $0.008. At 1,000 requests a day for 30 days, this is $240 per month. These are illustrative rates, not a quote from any AI provider.</p>
+<h2>How to enter token prices</h2><p>Use the price for the specific model and billing tier you expect to use. Enter prices in dollars per million tokens. If your provider lists a price per 1,000 tokens, multiply it by 1,000. Leave cached tokens at zero if you do not use discounted cached input. Include billable reasoning tokens in output tokens if your provider charges them as output, and all billable prompt/history tokens in input.</p>
+<h2>Limitations</h2><p>Some models charge different rates for long contexts, cache writes, images, audio, tools, web searches or other services. This calculator assumes text token pricing at a constant rate and excludes subscriptions, taxes, non-token fees, retries and other requests unless included in the average usage. It does not fetch live prices or count tokens from text.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="ai-roi-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>AI ROI Calculator →</strong><p>Estimate the financial value of AI-assisted work, compare it with subscription and setup costs, and calculate the time savings needed to break even.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="roi-calculator">ROI Calculator →</a><a href="break-even-calculator">Break-Even Calculator →</a><a href="budget-calculator">Budget Calculator →</a></div></section>
+</div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const preciseMoney=n=>n===0?"$0.00":n<0.00000001?"Less than $0.00000001":n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:8});
+const model=function(v){const uncached=v.inputTokens-v.cachedTokens, input= (uncached*v.inputPrice+v.cachedTokens*v.cachedPrice)/1000000, output=v.outputTokens*v.outputPrice/1000000, request=input+output, count=v.requests*v.days, month=request*count;return {month:money(month),request:preciseMoney(request),daily:money(request*v.requests),annual:money(month*12),reqMonth:fmt(count),inputMonth:fmt(v.inputTokens*count),outputMonth:fmt(v.outputTokens*count),inputCost:money(input*count),outputCost:money(output*count)};};
+const fields=["inputTokens","cachedTokens","outputTokens","inputPrice","cachedPrice","outputPrice","requests","days"];
+const outputs=["month","request","daily","annual","reqMonth","inputMonth","outputMonth","inputCost","outputCost"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){el("error").textContent="Enter valid values within the allowed ranges.";outputs.forEach(id=>el(id).textContent="—");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ if(v.cachedTokens>v.inputTokens){el("error").textContent="Cached input tokens cannot exceed total input tokens.";outputs.forEach(id=>el(id).textContent="—");return;}
+ el("error").textContent="";
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>
