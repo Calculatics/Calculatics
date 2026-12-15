@@ -1212,3 +1212,16 @@
   .calc-page .pip-form > div:has(> #lotType) {grid-template-columns:1fr;}
   .calc-page :is(.budget-section,.rent-buy-column,.lease-buy-column) {gap:8px;}
 }
+
+/* Compact calculator-only mobile navigation. */
+.calculator-mobile-nav{display:none}
+@media(max-width:600px){
+ body:has(.calculator-mobile-nav) .site-header{display:none}
+ .calculator-mobile-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 16px;min-height:44px;background:#fff;border-bottom:1px solid var(--line)}
+ .calculator-mobile-nav a{color:#536174;text-decoration:none;font-size:14px;padding:12px 0}
+ .calc-page{padding-top:16px!important}
+ body:has(.calculator-mobile-nav) .calc-page .backlink{display:none!important}
+ .calc-page .intro{margin:10px 0 18px}
+ .calc-page :is(.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form){grid-template-columns:minmax(0,1fr)!important;margin:0!important;background:#edf1f5!important;padding:14px!important;gap:8px!important}
+ .calc-page :is(.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form)>div:has(>label):has(>:is(input,select)){grid-column:1/-1}
+}
