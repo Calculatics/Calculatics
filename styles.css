@@ -1225,3 +1225,11 @@
  .calc-page :is(.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form){grid-template-columns:minmax(0,1fr)!important;margin:0!important;background:#edf1f5!important;padding:14px!important;gap:8px!important}
  .calc-page :is(.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form)>div:has(>label):has(>:is(input,select)){grid-column:1/-1}
 }
+
+/* Calculator-first page order: keep the full description below the tool. */
+.calc-page .container > h1 { margin: 0 0 24px; }
+.calc-page .intro.calc-description { margin: 28px 0 16px; max-width: 800px; }
+@media (max-width:600px) {
+  .calc-page .container > h1 { margin: 0 0 14px; font-size: clamp(26px,7vw,34px); line-height: 1.14; }
+  .calc-page .intro.calc-description { margin: 22px 0 12px; }
+}
