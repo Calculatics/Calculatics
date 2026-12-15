@@ -1249,3 +1249,9 @@
   #category-navigation.is-open a+a { border-top:1px solid var(--line); }
 }
 @media (min-width:960px) { #category-navigation { gap:16px; } }
+
+/* AI category: approved magenta accent. */
+.category-ai .category-icon { color:#be185d; background:#fce7f3; }
+.calc-page .ai-results { --result-accent:#be185d; --result-text:#be185d; }
+.ai-hub-grid .cars-hub-card:hover, .ai-hub-grid .cars-hub-card:focus-visible { border-color:#be185d; }
+.ai-hub-grid .cars-hub-card span { color:#be185d; }
