@@ -1183,3 +1183,32 @@
     border-right: 0;
   }
 }
+
+
+/* Shared compact input panels: approved Loan Calculator pilot. */
+.calc-page :is(.form,.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) {
+  background:#edf1f5;
+  border:1px solid #d1d7df;
+  border-radius:16px;
+}
+.calc-page :is(.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) { padding:22px; }
+.calc-page :is(.form,.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) :is(input,select) {
+  background:#fff; border-color:#d1d7df; min-width:0; max-width:100%;
+}
+@media(max-width:600px) {
+  .calc-page :is(.form,.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) {padding:14px;gap:8px;}
+  .calc-page .form label:has(> :is(input,select)):not(:has(> input[type="checkbox"],> input[type="radio"])) {
+    display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;gap:10px;line-height:1.35;
+  }
+  .calc-page .form label > :is(small,.hint,.help) {grid-column:1/-1;}
+  .calc-page :is(.form,.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) :is(input:not([type="checkbox"]):not([type="radio"]),select) {
+    height:44px;padding:0 10px;font-size:16px;
+  }
+  .calc-page :is(.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) > div:has(> label):has(> :is(input,select)) {
+    display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;gap:6px 10px;
+  }
+  .calc-page :is(.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) > div > label {margin:0;line-height:1.35;}
+  .calc-page :is(.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) > div > small {grid-column:1/-1;margin:0;}
+  .calc-page .pip-form > div:has(> #lotType) {grid-template-columns:1fr;}
+  .calc-page :is(.budget-section,.rent-buy-column,.lease-buy-column) {gap:8px;}
+}
