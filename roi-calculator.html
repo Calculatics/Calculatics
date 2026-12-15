@@ -32,7 +32,7 @@
       <p class="intro">
         Calculate the return on an investment using its initial cost,
         final value and additional expenses. Enter your figures in
-        the white box. The purple box updates automatically to show
+        the white box. The results box updates automatically to show
         your estimated profit, ROI and annualized return.
       </p>
 
@@ -90,7 +90,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results business-results">
+        <div class="results business-results outlined-results">
+
+          <div class="main-result">
+            <span>Return on investment (ROI)</span>
+            <strong id="roiResult">0%</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -124,11 +129,6 @@
               <strong id="annualizedResult">0%</strong>
             </div>
 
-          </div>
-
-          <div class="main-result">
-            <span>Return on investment (ROI)</span>
-            <strong id="roiResult">0%</strong>
           </div>
 
         </div>

@@ -39,7 +39,7 @@
         fixed-rate loan.
         <br><br>
         Enter the loan amount, interest rate and loan term in the white
-        box. The green box shows your estimated interest cost, monthly
+        box. The results box shows your estimated interest cost, monthly
         payment and total amount repaid.
       </p>
 
@@ -90,7 +90,13 @@
 
         <!-- RESULTS -->
 
-        <div class="results finance-results">
+        <div class="results finance-results outlined-results">
+
+          <div class="main-result">
+            <span>Total interest paid</span>
+            <strong id="totalInterest">$0</strong>
+          </div>
+
 
           <div class="result-grid">
 
@@ -114,12 +120,6 @@
               <strong id="numberPayments">0</strong>
             </div>
 
-          </div>
-
-
-          <div class="main-result">
-            <span>Total interest paid</span>
-            <strong id="totalInterest">$0</strong>
           </div>
 
         </div>

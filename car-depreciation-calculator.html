@@ -38,7 +38,7 @@
         using an annual depreciation rate.
         <br><br>
         Enter the vehicle's purchase price, annual depreciation rate
-        and number of years in the white box. The orange box shows
+        and number of years in the white box. The results box shows
         your estimated vehicle value and depreciation.
       </p>
 
@@ -87,7 +87,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results cars-results">
+        <div class="results cars-results outlined-results">
+
+          <div class="main-result">
+            <span>Estimated vehicle value</span>
+            <strong id="futureValue">$0</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -121,11 +126,6 @@
               <strong id="displayYears">0 years</strong>
             </div>
 
-          </div>
-
-          <div class="main-result">
-            <span>Estimated vehicle value</span>
-            <strong id="futureValue">$0</strong>
           </div>
 
         </div>

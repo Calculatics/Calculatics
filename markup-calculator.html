@@ -33,7 +33,7 @@
       <p class="intro">
         Calculate the selling price of a product using its cost
         and your desired markup percentage. Enter your figures
-        in the white box. The purple box shows your selling price,
+        in the white box. The results box shows your selling price,
         profit and gross profit margin automatically.
       </p>
 
@@ -80,7 +80,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results business-results">
+        <div class="results business-results outlined-results">
+
+          <div class="main-result">
+            <span>Selling price per unit</span>
+            <strong id="sellingPriceResult">$0</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -124,11 +129,6 @@
               <strong id="totalProfitResult">$0</strong>
             </div>
 
-          </div>
-
-          <div class="main-result">
-            <span>Selling price per unit</span>
-            <strong id="sellingPriceResult">$0</strong>
           </div>
 
         </div>

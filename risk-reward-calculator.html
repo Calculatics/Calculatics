@@ -102,7 +102,7 @@
       }
     }
   
-    /* Desktop only: inputs on the left, blue results on the right. */
+    /* Desktop only: inputs on the left, outlined results on the right. */
     @media (min-width: 901px) {
       .trading-desktop-workspace {
         display: grid;
@@ -176,7 +176,12 @@
 
     </div>
 
-    <div class="rr-results" aria-live="polite">
+    <div class="rr-results outlined-results trading-results" aria-live="polite">
+
+      <div class="main-result">
+        <span>Risk-to-Reward Ratio</span>
+        <strong id="ratio">1:2.00</strong>
+      </div>
 
       <div class="result-grid">
 
@@ -220,11 +225,6 @@
           <strong id="multiple">2.00R</strong>
         </div>
 
-      </div>
-
-      <div class="main-result">
-        <span>Risk-to-Reward Ratio</span>
-        <strong id="ratio">1:2.00</strong>
       </div>
 
     </div>

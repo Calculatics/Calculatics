@@ -33,7 +33,7 @@
         Estimate how much a business could be worth using an
         earnings multiple. Enter annual EBITDA, your chosen
         valuation multiple, outstanding debt and cash reserves
-        in the white box. The purple box updates automatically
+        in the white box. The results box updates automatically
         to show the estimated business value.
       </p>
 
@@ -91,7 +91,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results business-results">
+        <div class="results business-results outlined-results">
+
+          <div class="main-result">
+            <span>Estimated business equity value</span>
+            <strong id="valuationResult">$0</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -125,11 +130,6 @@
               <strong id="adjustmentResult">$0</strong>
             </div>
 
-          </div>
-
-          <div class="main-result">
-            <span>Estimated business equity value</span>
-            <strong id="valuationResult">$0</strong>
           </div>
 
         </div>

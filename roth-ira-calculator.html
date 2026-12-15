@@ -33,7 +33,7 @@
       Estimate how your Roth IRA could grow over time.
       Enter your current balance, planned contributions
       and expected investment return in the white box.
-      The teal box updates automatically to show your
+      The results box updates automatically to show your
       projected retirement account value.
     </p>
 
@@ -83,7 +83,12 @@
 
       <!-- RESULTS -->
 
-      <div class="results investing-results">
+      <div class="results investing-results outlined-results">
+
+        <div class="main-result">
+          <span>Projected Roth IRA value</span>
+          <strong id="futureResult">$0</strong>
+        </div>
 
         <div class="result-grid">
 
@@ -122,11 +127,6 @@
             <strong id="growthResult">0%</strong>
           </div>
 
-        </div>
-
-        <div class="main-result">
-          <span>Projected Roth IRA value</span>
-          <strong id="futureResult">$0</strong>
         </div>
 
       </div>

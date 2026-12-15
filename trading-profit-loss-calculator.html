@@ -102,7 +102,7 @@
       }
     }
   
-    /* Desktop only: inputs on the left, blue results on the right. */
+    /* Desktop only: inputs on the left, outlined results on the right. */
     @media (min-width: 901px) {
       .trading-desktop-workspace {
         display: grid;
@@ -180,7 +180,12 @@
 
     </div>
 
-    <div class="pnl-results" aria-live="polite">
+    <div class="pnl-results outlined-results trading-results" aria-live="polite">
+
+      <div class="main-result">
+        <span>Net Profit / Loss</span>
+        <strong id="netPnl">$195.80</strong>
+      </div>
 
       <div class="result-grid">
 
@@ -214,11 +219,6 @@
           <strong id="breakEven">$100.20</strong>
         </div>
 
-      </div>
-
-      <div class="main-result">
-        <span>Net Profit / Loss</span>
-        <strong id="netPnl">$195.80</strong>
       </div>
 
     </div>

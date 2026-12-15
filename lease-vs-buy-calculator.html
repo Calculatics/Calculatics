@@ -38,7 +38,7 @@
         the same vehicle over a chosen period.
         <br><br>
         Enter your leasing and buying details in the white box.
-        The orange box compares the costs and shows which option
+        The results box compares the costs and shows which option
         could be cheaper.
       </p>
 
@@ -117,7 +117,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results cars-results">
+        <div class="results cars-results outlined-results">
+
+          <div class="main-result">
+            <span id="comparisonLabel">Estimated cheaper option</span>
+            <strong id="comparisonResult">$0</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -151,11 +156,6 @@
               <strong id="netBuyCost">$0</strong>
             </div>
 
-          </div>
-
-          <div class="main-result">
-            <span id="comparisonLabel">Estimated cheaper option</span>
-            <strong id="comparisonResult">$0</strong>
           </div>
 
         </div>

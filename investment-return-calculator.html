@@ -32,7 +32,7 @@
     <p class="intro">
       Calculate how your investment has performed.
       Enter the starting value, ending value, contributions
-      and withdrawals in the white box. The teal box
+      and withdrawals in the white box. The results box
       automatically calculates your investment gain or
       loss and total percentage return.
     </p>
@@ -77,7 +77,12 @@
 
       <!-- RESULTS -->
 
-      <div class="results investing-results">
+      <div class="results investing-results outlined-results">
+
+        <div class="main-result">
+          <span>Total investment return</span>
+          <strong id="returnResult">0%</strong>
+        </div>
 
         <div class="result-grid">
 
@@ -121,11 +126,6 @@
             <strong id="periodResult">0 years</strong>
           </div>
 
-        </div>
-
-        <div class="main-result">
-          <span>Total investment return</span>
-          <strong id="returnResult">0%</strong>
         </div>
 
       </div>

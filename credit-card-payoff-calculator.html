@@ -39,7 +39,7 @@
         and how much interest you could pay.
         <br><br>
         Enter your current balance, interest rate and planned monthly
-        payment in the white box. The green box shows your estimated
+        payment in the white box. The results box shows your estimated
         payoff time, total interest and total amount repaid.
       </p>
 
@@ -90,7 +90,13 @@
 
         <!-- RESULTS -->
 
-        <div class="results finance-results">
+        <div class="results finance-results outlined-results">
+
+          <div class="main-result">
+            <span>Estimated payoff time</span>
+            <strong id="payoffTime">—</strong>
+          </div>
+
 
           <div class="result-grid">
 
@@ -114,12 +120,6 @@
   <strong id="interestPercentage">0%</strong>
 </div>
 
-          </div>
-
-
-          <div class="main-result">
-            <span>Estimated payoff time</span>
-            <strong id="payoffTime">—</strong>
           </div>
 
         </div>

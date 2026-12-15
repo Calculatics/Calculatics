@@ -37,7 +37,7 @@
         Compare the estimated financial cost of renting versus buying a home.
         <br><br>
         Enter the home purchase and rental details in the white box.
-        The blue box compares the estimated costs over your chosen
+        The results box compares the estimated costs over your chosen
         comparison period and shows the financial difference between
         renting and buying.
       </p>
@@ -202,7 +202,13 @@
 
         <!-- RESULTS -->
 
-        <div class="results property-results">
+        <div class="results property-results outlined-results">
+
+          <div class="main-result">
+            <span id="differenceLabel">Financial difference</span>
+            <strong id="financialDifference">$0</strong>
+          </div>
+
 
           <div class="result-grid">
 
@@ -236,12 +242,6 @@
               <strong id="homeEquity">$0</strong>
             </div>
 
-          </div>
-
-
-          <div class="main-result">
-            <span id="differenceLabel">Financial difference</span>
-            <strong id="financialDifference">$0</strong>
           </div>
 
         </div>

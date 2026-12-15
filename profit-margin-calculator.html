@@ -34,7 +34,7 @@
       <p class="intro">
         Calculate your business's gross and net profit margins.
         Enter your revenue, cost of goods sold and other expenses
-        in the white box. The purple box updates automatically
+        in the white box. The results box updates automatically
         to show your profitability.
       </p>
 
@@ -81,7 +81,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results business-results">
+        <div class="results business-results outlined-results">
+
+          <div class="main-result">
+            <span>Net profit margin</span>
+            <strong id="netMarginResult">0%</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -115,11 +120,6 @@
               <strong id="netProfitResult">$0</strong>
             </div>
 
-          </div>
-
-          <div class="main-result">
-            <span>Net profit margin</span>
-            <strong id="netMarginResult">0%</strong>
           </div>
 
         </div>

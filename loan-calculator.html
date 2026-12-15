@@ -38,7 +38,7 @@
         Calculate the monthly payment and total cost of a fixed-rate loan.
         <br><br>
         Enter the loan amount, interest rate and loan term in the white box.
-        The green box shows your estimated monthly payment, total interest
+        The results box shows your estimated monthly payment, total interest
         and total amount repaid.
       </p>
 
@@ -89,7 +89,13 @@
 
         <!-- RESULTS -->
 
-        <div class="results finance-results">
+        <div class="results finance-results outlined-results">
+
+          <div class="main-result">
+            <span>Estimated monthly payment</span>
+            <strong id="monthlyPayment">$0</strong>
+          </div>
+
 
           <div class="result-grid">
 
@@ -113,12 +119,6 @@
               <strong id="numberPayments">0</strong>
             </div>
 
-          </div>
-
-
-          <div class="main-result">
-            <span>Estimated monthly payment</span>
-            <strong id="monthlyPayment">$0</strong>
           </div>
 
         </div>
