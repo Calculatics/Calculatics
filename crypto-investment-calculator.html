@@ -21,6 +21,7 @@
   </div>
 </header>
 
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/crypto">Crypto calculators →</a></nav>
 <main class="calc-page">
   <div class="container">
 
@@ -28,12 +29,7 @@
 
     <h1>Crypto Investment Calculator</h1>
 
-    <p class="intro">
-      Estimate the future value of a cryptocurrency investment.
-      Enter your investment amount, purchase price, expected
-      future price and trading fees to see your potential
-      profit or loss.
-    </p>
+    
 
     <section class="calculator">
 
@@ -71,7 +67,12 @@
 
       </div>
 
-      <div class="results crypto-results">
+      <div class="results crypto-results outlined-results">
+
+        <div class="main-result">
+          <span>Potential investment profit or loss</span>
+          <strong id="profitResult">$0.00</strong>
+        </div>
 
         <div class="result-grid">
 
@@ -117,31 +118,18 @@
 
         </div>
 
-        <div class="main-result">
-          <span>Potential investment profit or loss</span>
-          <strong id="profitResult">$0.00</strong>
-        </div>
-
       </div>
 
     </section>
 
-    <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="crypto-dca-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Crypto DCA Calculator →</strong>
-    <p>Explore the next part of your financial decision.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="crypto-roi-calculator">Crypto ROI Calculator →</a>
-    <a href="investment-calculator">Investment Calculator →</a>
-    <a href="budget-calculator">Budget Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+    
+
+    <p class="intro calc-description">
+      Estimate the future value of a cryptocurrency investment.
+      Enter your investment amount, purchase price, expected
+      future price and trading fees to see your potential
+      profit or loss.
+    </p>
 
     <section class="info">
 
@@ -248,6 +236,24 @@
       <p>Divide the amount invested by the purchase price to estimate coins acquired, then multiply the coin quantity by your assumed future price. For example, $500 invested at $25,000 per coin buys 0.02 coins before fees. At a hypothetical $30,000 price, those coins would be worth $600 before selling costs. The target price is an assumption, not a forecast.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="crypto-dca-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Crypto DCA Calculator →</strong>
+    <p>Explore the next part of your financial decision.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="crypto-roi-calculator">Crypto ROI Calculator →</a>
+    <a href="investment-calculator">Investment Calculator →</a>
+    <a href="budget-calculator">Budget Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
   </div>
 

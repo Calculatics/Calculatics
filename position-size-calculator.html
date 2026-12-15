@@ -215,7 +215,7 @@
       .position-results { margin-top: 6px; }
     }
   
-    /* Desktop only: inputs on the left, blue results on the right. */
+    /* Desktop only: inputs on the left, outlined results on the right. */
     @media (min-width: 901px) {
       .position-workspace {
         display: grid;
@@ -241,6 +241,7 @@
   </div>
 </header>
 
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/trading">Trading calculators →</a></nav>
 <main class="calc-page">
   <div class="container">
 
@@ -248,11 +249,7 @@
 
     <h1>Position Size Calculator</h1>
 
-    <p class="intro">
-      Calculate how many units of an asset you can trade based
-      on your account balance, risk percentage, entry price
-      and stop-loss price.
-    </p>
+    
 
     <div class="position-workspace">
     <div class="position-form">
@@ -280,7 +277,7 @@
 
     </div>
 
-    <div class="position-results" aria-live="polite">
+    <div class="position-results outlined-results trading-results" aria-live="polite">
 
       <div class="main-result">
         <span>Position Size (Units)</span>
@@ -319,23 +316,14 @@
 
     <p class="position-warning" id="warning" role="status"></p>
 
-    <div class="position-lower-layout">
-    <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="risk-reward-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Risk Reward Calculator →</strong>
-    <p>Compare the potential reward with the risk on your trade.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="trading-profit-loss-calculator">Trading Profit Loss Calculator →</a>
-    <a href="leverage-calculator">Leverage Calculator →</a>
-    <a href="crypto-profit-calculator">Crypto Profit Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+    
+    
+
+    <p class="intro calc-description">
+      Calculate how many units of an asset you can trade based
+      on your account balance, risk percentage, entry price
+      and stop-loss price.
+    </p>
 
     <section class="info">
 
@@ -420,8 +408,26 @@
 
     </section>
 
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="risk-reward-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Risk Reward Calculator →</strong>
+    <p>Compare the potential reward with the risk on your trade.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="trading-profit-loss-calculator">Trading Profit Loss Calculator →</a>
+    <a href="leverage-calculator">Leverage Calculator →</a>
+    <a href="crypto-profit-calculator">Crypto Profit Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
 
-    </div><!-- End lower layout -->
+
+
+    
   </div><!-- End container -->
 </main>
 

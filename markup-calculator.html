@@ -22,7 +22,8 @@
     </div>
   </header>
 
-  <main class="calc-page">
+  <nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/business">Business calculators →</a></nav>
+<main class="calc-page">
 
     <div class="container">
 
@@ -30,12 +31,7 @@
 
       <h1>Markup Calculator</h1>
 
-      <p class="intro">
-        Calculate the selling price of a product using its cost
-        and your desired markup percentage. Enter your figures
-        in the white box. The purple box shows your selling price,
-        profit and gross profit margin automatically.
-      </p>
+      
 
       <section class="calculator">
 
@@ -80,7 +76,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results business-results">
+        <div class="results business-results outlined-results">
+
+          <div class="main-result">
+            <span>Selling price per unit</span>
+            <strong id="sellingPriceResult">$0</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -126,33 +127,20 @@
 
           </div>
 
-          <div class="main-result">
-            <span>Selling price per unit</span>
-            <strong id="sellingPriceResult">$0</strong>
-          </div>
-
         </div>
 
       </section>
 
       <!-- EXPLANATION -->
 
-      <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="profit-margin-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Profit Margin Calculator →</strong>
-    <p>Check how much revenue remains after costs.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="break-even-calculator">Break Even Calculator →</a>
-    <a href="roi-calculator">ROI Calculator →</a>
-    <a href="business-valuation-calculator">Business Valuation Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+      
+
+    <p class="intro calc-description">
+        Calculate the selling price of a product using its cost
+        and your desired markup percentage. Enter your figures
+        in the input fields. The results box shows your selling price,
+        profit and gross profit margin automatically.
+      </p>
 
     <section class="info">
 
@@ -219,6 +207,24 @@
       <p>Markup percentage is calculated as (selling price minus cost) divided by cost, multiplied by 100. For example, a product costing $40 and selling for $60 has a $20 markup, or 50% of cost. Its gross margin is $20 divided by $60, or approximately 33.33%. Markup and margin use different denominators.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="profit-margin-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Profit Margin Calculator →</strong>
+    <p>Check how much revenue remains after costs.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="break-even-calculator">Break Even Calculator →</a>
+    <a href="roi-calculator">ROI Calculator →</a>
+    <a href="business-valuation-calculator">Business Valuation Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
     </div>
 

@@ -102,7 +102,7 @@
       }
     }
   
-    /* Desktop only: inputs on the left, blue results on the right. */
+    /* Desktop only: inputs on the left, outlined results on the right. */
     @media (min-width: 901px) {
       .trading-desktop-workspace {
         display: grid;
@@ -129,6 +129,7 @@
   </div>
 </header>
 
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/trading">Trading calculators →</a></nav>
 <main class="calc-page">
   <div class="container">
 
@@ -136,11 +137,7 @@
 
     <h1>Risk/Reward Calculator</h1>
 
-    <p class="intro">
-      Calculate the potential risk and reward of a trade
-      using your entry price, stop-loss price, take-profit
-      target and position size.
-    </p>
+    
 
     <div class="trading-desktop-workspace">
     <div class="rr-form">
@@ -176,7 +173,12 @@
 
     </div>
 
-    <div class="rr-results" aria-live="polite">
+    <div class="rr-results outlined-results trading-results" aria-live="polite">
+
+      <div class="main-result">
+        <span>Risk-to-Reward Ratio</span>
+        <strong id="ratio">1:2.00</strong>
+      </div>
 
       <div class="result-grid">
 
@@ -222,32 +224,18 @@
 
       </div>
 
-      <div class="main-result">
-        <span>Risk-to-Reward Ratio</span>
-        <strong id="ratio">1:2.00</strong>
-      </div>
-
     </div>
     </div>
 
     <p class="rr-warning" id="warning" role="status"></p>
 
-    <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="position-size-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Position Size Calculator →</strong>
-    <p>Calculate a position size based on your planned trade risk.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="trading-profit-loss-calculator">Trading Profit Loss Calculator →</a>
-    <a href="risk-percentage-calculator">Risk Percentage Calculator →</a>
-    <a href="crypto-break-even-calculator">Crypto Break Even Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+    
+
+    <p class="intro calc-description">
+      Calculate the potential risk and reward of a trade
+      using your entry price, stop-loss price, take-profit
+      target and position size.
+    </p>
 
     <section class="info">
 
@@ -347,6 +335,24 @@
       <p>A 1:2 risk-to-reward ratio means the planned profit is twice the planned loss. For example, risking $50 to target $100 gives a reward-to-risk multiple of 2. Before fees, a 1:2 setup needs a win rate above roughly 33.33% to have positive expected returns if wins and losses match those amounts. A favourable ratio alone does not guarantee profitability.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="position-size-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Position Size Calculator →</strong>
+    <p>Calculate a position size based on your planned trade risk.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="trading-profit-loss-calculator">Trading Profit Loss Calculator →</a>
+    <a href="risk-percentage-calculator">Risk Percentage Calculator →</a>
+    <a href="crypto-break-even-calculator">Crypto Break Even Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
   </div>
 

@@ -21,6 +21,7 @@
   </div>
 </header>
 
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/investing">Investing calculators →</a></nav>
 <main class="calc-page">
   <div class="container">
 
@@ -28,12 +29,7 @@
 
     <h1>Future Value Calculator</h1>
 
-    <p class="intro">
-      Calculate what money invested today could be worth in the
-      future. Enter your figures in the white box to estimate
-      your future balance, investment growth and contributions
-      in the teal box.
-    </p>
+    
 
     <section class="calculator">
 
@@ -96,7 +92,12 @@
 
       <!-- RESULTS -->
 
-      <div class="results investing-results">
+      <div class="results investing-results outlined-results">
+
+        <div class="main-result">
+          <span>Estimated future value</span>
+          <strong id="futureResult">$0</strong>
+        </div>
 
         <div class="result-grid">
 
@@ -132,33 +133,20 @@
 
         </div>
 
-        <div class="main-result">
-          <span>Estimated future value</span>
-          <strong id="futureResult">$0</strong>
-        </div>
-
       </div>
 
     </section>
 
     <!-- EXPLANATION -->
 
-    <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="retirement-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Retirement Calculator →</strong>
-    <p>Explore how savings could support retirement goals.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="investment-calculator">Investment Calculator →</a>
-    <a href="savings-calculator">Savings Calculator →</a>
-    <a href="crypto-investment-calculator">Crypto Investment Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+    
+
+    <p class="intro calc-description">
+      Calculate what money invested today could be worth in the
+      future. Enter your figures in the input fields to estimate
+      your future balance, investment growth and contributions
+      in the results box.
+    </p>
 
     <section class="info">
 
@@ -253,6 +241,24 @@
       <p>With a positive nominal annual interest rate, more frequent compounding generally increases the effective annual rate. For example, 6% compounded monthly gives an effective annual rate of approximately 6.17%, compared with 6% for annual compounding. Payment timing also matters because deposits made earlier have longer to earn interest.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="retirement-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Retirement Calculator →</strong>
+    <p>Explore how savings could support retirement goals.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="investment-calculator">Investment Calculator →</a>
+    <a href="savings-calculator">Savings Calculator →</a>
+    <a href="crypto-investment-calculator">Crypto Investment Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
   </div>
 

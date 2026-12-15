@@ -23,19 +23,15 @@
     </div>
   </header>
 
-  <main class="calc-page">
+  <nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/investing">Investing calculators →</a></nav>
+<main class="calc-page">
     <div class="container">
 
       <a class="backlink" href="./">← All calculators</a>
 
       <h1>Compound Interest Calculator</h1>
 
-      <p class="intro">
-        See how your savings or investments could grow over time
-        with compound interest. Enter your figures in the white
-        box and the teal box will automatically calculate your
-        estimated future value, contributions and interest earned.
-      </p>
+      
 
       <section class="calculator">
 
@@ -111,7 +107,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results investing-results">
+        <div class="results investing-results outlined-results">
+
+          <div class="main-result">
+            <span>Estimated future value</span>
+            <strong id="futureResult">$0</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -147,33 +148,19 @@
 
           </div>
 
-          <div class="main-result">
-            <span>Estimated future value</span>
-            <strong id="futureResult">$0</strong>
-          </div>
-
         </div>
 
       </section>
 
       <!-- EXPLANATION -->
 
-      <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="investment-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Investment Calculator →</strong>
-    <p>Explore how contributions and returns could grow over time.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="savings-calculator">Savings Calculator →</a>
-    <a href="retirement-calculator">Retirement Calculator →</a>
-    <a href="crypto-dca-calculator">Crypto DCA Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+      
+
+    <p class="intro calc-description">
+        See how your savings or investments could grow over time
+        with compound interest. Enter your figures in the input fields and the results box will automatically calculate your
+        estimated future value, contributions and interest earned.
+      </p>
 
     <section class="info">
 
@@ -258,6 +245,24 @@
       <p>Adding money regularly increases the balance that can earn future interest. For example, depositing $100 each month adds $1,200 over one year before interest; the eventual balance also depends on the assumed interest rate, compounding frequency and timing of deposits. Results are projections, not guaranteed investment returns, and do not account for inflation or taxes unless specifically stated.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="investment-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Investment Calculator →</strong>
+    <p>Explore how contributions and returns could grow over time.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="savings-calculator">Savings Calculator →</a>
+    <a href="retirement-calculator">Retirement Calculator →</a>
+    <a href="crypto-dca-calculator">Crypto DCA Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
     </div>
   

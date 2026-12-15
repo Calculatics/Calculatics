@@ -101,7 +101,7 @@
       }
     }
   
-    /* Desktop only: inputs on the left, blue results on the right. */
+    /* Desktop only: inputs on the left, outlined results on the right. */
     @media (min-width: 901px) {
       .trading-desktop-workspace {
         display: grid;
@@ -128,6 +128,7 @@
   </div>
 </header>
 
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/trading">Trading calculators →</a></nav>
 <main class="calc-page">
   <div class="container">
 
@@ -135,11 +136,7 @@
 
     <h1>Leverage Calculator</h1>
 
-    <p class="intro">
-      Calculate the margin required to open a leveraged
-      trading position and estimate how price changes
-      affect your profit, loss and return on margin.
-    </p>
+    
 
     <div class="trading-desktop-workspace">
     <div class="lev-form">
@@ -176,7 +173,12 @@
 
     </div>
 
-    <div class="lev-results" aria-live="polite">
+    <div class="lev-results outlined-results trading-results" aria-live="polite">
+
+      <div class="main-result">
+        <span>Gross Profit / Loss</span>
+        <strong id="pnl">$200.00</strong>
+      </div>
 
       <div class="result-grid">
 
@@ -212,32 +214,18 @@
 
       </div>
 
-      <div class="main-result">
-        <span>Gross Profit / Loss</span>
-        <strong id="pnl">$200.00</strong>
-      </div>
-
     </div>
     </div>
 
     <p class="lev-warning" id="warning" role="status"></p>
 
-    <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="position-size-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Position Size Calculator →</strong>
-    <p>Calculate a position size based on your planned trade risk.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="risk-percentage-calculator">Risk Percentage Calculator →</a>
-    <a href="trading-profit-loss-calculator">Trading Profit Loss Calculator →</a>
-    <a href="crypto-profit-calculator">Crypto Profit Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+    
+
+    <p class="intro calc-description">
+      Calculate the margin required to open a leveraged
+      trading position and estimate how price changes
+      affect your profit, loss and return on margin.
+    </p>
 
     <section class="info">
 
@@ -407,6 +395,24 @@
       </p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="position-size-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Position Size Calculator →</strong>
+    <p>Calculate a position size based on your planned trade risk.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="risk-percentage-calculator">Risk Percentage Calculator →</a>
+    <a href="trading-profit-loss-calculator">Trading Profit Loss Calculator →</a>
+    <a href="crypto-profit-calculator">Crypto Profit Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
   </div>
 

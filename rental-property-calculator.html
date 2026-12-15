@@ -28,7 +28,8 @@
   </header>
 
 
-  <main class="calc-page">
+  <nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/property">Property calculators →</a></nav>
+<main class="calc-page">
 
     <div class="container">
 
@@ -38,13 +39,7 @@
 
       <h1>Rental Property Calculator</h1>
 
-      <p class="intro">
-        Estimate the potential cash flow and returns from a rental property.
-        <br><br>
-        Enter the property purchase details, expected rental income and
-        expenses in the white box. The blue box shows your estimated
-        mortgage payment, expenses, cash flow and investment returns.
-      </p>
+      
 
 
       <section class="calculator">
@@ -176,7 +171,15 @@
 
         <!-- RESULTS -->
 
-        <div class="results property-results">
+        <div class="results property-results outlined-results">
+
+          <div class="main-result">
+
+            <span>Estimated monthly cash flow</span>
+            <strong id="monthlyCashFlow">$0</strong>
+
+          </div>
+
 
           <div class="result-grid">
 
@@ -212,14 +215,6 @@
 
           </div>
 
-
-          <div class="main-result">
-
-            <span>Estimated monthly cash flow</span>
-            <strong id="monthlyCashFlow">$0</strong>
-
-          </div>
-
         </div>
 
       </section>
@@ -227,22 +222,15 @@
 
       <!-- EXPLANATION -->
 
-      <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="roi-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>ROI Calculator →</strong>
-    <p>Measure the return relative to the amount invested.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="property-tax-calculator">Property Tax Calculator →</a>
-    <a href="mortgage-calculator">Mortgage Calculator →</a>
-    <a href="investment-return-calculator">Investment Return Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+      
+
+    <p class="intro calc-description">
+        Estimate the potential cash flow and returns from a rental property.
+        <br><br>
+        Enter the property purchase details, expected rental income and
+        expenses in the input fields. The results box shows your estimated
+        mortgage payment, expenses, cash flow and investment returns.
+      </p>
 
     <section class="info">
 
@@ -281,6 +269,24 @@
       <p>Cap rate compares annual net operating income before financing with the property's purchase price. Cash-on-cash return compares estimated annual cash flow after mortgage payments with the down payment entered. For example, $12,000 in annual net operating income on a $200,000 property gives a 6% cap rate, regardless of how the property is financed. The two metrics measure different aspects of an investment.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="roi-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>ROI Calculator →</strong>
+    <p>Measure the return relative to the amount invested.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="property-tax-calculator">Property Tax Calculator →</a>
+    <a href="mortgage-calculator">Mortgage Calculator →</a>
+    <a href="investment-return-calculator">Investment Return Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
     </div>
 

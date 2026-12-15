@@ -23,24 +23,18 @@
     </div>
   </header>
 
-  <main class="calc-page">
+  <nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/cars">Car calculators →</a></nav>
+<main class="calc-page">
 
     <div class="container">
 
       <a class="backlink" href="./">
-        ← Cars calculators
+        ← Car calculators
       </a>
 
       <h1>Lease vs Buy Calculator</h1>
 
-      <p class="intro">
-        Compare the estimated cost of leasing a car against buying
-        the same vehicle over a chosen period.
-        <br><br>
-        Enter your leasing and buying details in the white box.
-        The orange box compares the costs and shows which option
-        could be cheaper.
-      </p>
+      
 
       <section class="calculator">
 
@@ -117,7 +111,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results cars-results">
+        <div class="results cars-results outlined-results">
+
+          <div class="main-result">
+            <span id="comparisonLabel">Estimated cheaper option</span>
+            <strong id="comparisonResult">$0</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -153,31 +152,20 @@
 
           </div>
 
-          <div class="main-result">
-            <span id="comparisonLabel">Estimated cheaper option</span>
-            <strong id="comparisonResult">$0</strong>
-          </div>
-
         </div>
 
       </section>
 
-      <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="auto-loan-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Auto Loan Calculator →</strong>
-    <p>Estimate the financing costs of buying a car.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="car-depreciation-calculator">Car Depreciation Calculator →</a>
-    <a href="budget-calculator">Budget Calculator →</a>
-    <a href="car-affordability-calculator">Car Affordability Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+      
+
+    <p class="intro calc-description">
+        Compare the estimated cost of leasing a car against buying
+        the same vehicle over a chosen period.
+        <br><br>
+        Enter your leasing and buying details in the input fields.
+        The results box compares the costs and shows which option
+        could be cheaper.
+      </p>
 
     <section class="info">
 
@@ -219,6 +207,24 @@
       <p>When you buy a vehicle, its estimated resale value can offset part of the ownership cost at the end of the comparison period. Leasing generally does not leave you with a vehicle to sell. A fair comparison should use the same time period and consider upfront payments, monthly costs and any remaining loan balance, as this calculator does.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="auto-loan-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Auto Loan Calculator →</strong>
+    <p>Estimate the financing costs of buying a car.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="car-depreciation-calculator">Car Depreciation Calculator →</a>
+    <a href="budget-calculator">Budget Calculator →</a>
+    <a href="car-affordability-calculator">Car Affordability Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
     </div>
 

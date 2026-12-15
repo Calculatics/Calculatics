@@ -25,7 +25,8 @@
   </header>
 
 
-  <main class="calc-page">
+  <nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/property">Property calculators →</a></nav>
+<main class="calc-page">
 
     <div class="container">
 
@@ -33,14 +34,7 @@
 
       <h1>Property Tax Calculator</h1>
 
-      <p class="intro">
-        Estimate how much you could pay in property taxes based on your
-        home's value and property tax rate.
-        <br><br>
-        Enter your home value and property tax rate in the white box.
-        The calculator shows your estimated property tax costs in the
-        blue box, broken down annually, monthly, quarterly and daily.
-      </p>
+      
 
 
       <div class="calculator">
@@ -77,7 +71,14 @@
 
        <!-- RESULTS -->
 
-<div class="results property-tax-results property-results">
+<div class="results property-tax-results property-results outlined-results">
+
+  <div class="property-tax-main-result">
+
+    <span>Estimated annual property tax</span>
+    <strong id="annualTax">$0</strong>
+
+  </div>
 
   <div class="property-tax-result-grid">
 
@@ -103,34 +104,23 @@
 
   </div>
 
-  <div class="property-tax-main-result">
-
-    <span>Estimated annual property tax</span>
-    <strong id="annualTax">$0</strong>
-
-  </div>
-
 </div>
 
 
+      </div>
+
       <!-- EXPLANATION -->
 
-      <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="mortgage-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Mortgage Calculator →</strong>
-    <p>Estimate the monthly cost of buying a home.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="budget-calculator">Budget Calculator →</a>
-    <a href="rental-property-calculator">Rental Property Calculator →</a>
-    <a href="rent-vs-buy-calculator">Rent Vs Buy Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+      
+
+    <p class="intro calc-description">
+        Estimate how much you could pay in property taxes based on your
+        home's value and property tax rate.
+        <br><br>
+        Enter your home value and property tax rate in the input fields.
+        The calculator shows your estimated property tax costs in the
+        results box, broken down annually, monthly, quarterly and daily.
+      </p>
 
     <section class="info">
 
@@ -163,6 +153,24 @@
       <p>Multiply the property value used for the estimate by the annual tax rate, then divide by 12 for a monthly equivalent. For example, a $300,000 property at a 1% annual rate gives $3,000 per year or $250 per month. Actual bills may use assessed rather than market value and may include exemptions or special assessments.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="mortgage-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Mortgage Calculator →</strong>
+    <p>Estimate the monthly cost of buying a home.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="budget-calculator">Budget Calculator →</a>
+    <a href="rental-property-calculator">Rental Property Calculator →</a>
+    <a href="rent-vs-buy-calculator">Rent Vs Buy Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
     </div>
 

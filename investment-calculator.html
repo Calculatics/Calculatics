@@ -21,6 +21,7 @@
   </div>
 </header>
 
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/investing">Investing calculators →</a></nav>
 <main class="calc-page">
   <div class="container">
 
@@ -28,12 +29,7 @@
 
     <h1>Investment Calculator</h1>
 
-    <p class="intro">
-      Estimate how your investments could grow over time.
-      Enter your figures in the white box to calculate
-      your contributions, investment gains and projected
-      portfolio value in the teal box.
-    </p>
+    
 
     <section class="calculator">
 
@@ -75,7 +71,12 @@
 
       <!-- RESULTS -->
 
-      <div class="results investing-results">
+      <div class="results investing-results outlined-results">
+
+        <div class="main-result">
+          <span>Projected investment value</span>
+          <strong id="futureResult">$0</strong>
+        </div>
 
         <div class="result-grid">
 
@@ -111,33 +112,20 @@
 
         </div>
 
-        <div class="main-result">
-          <span>Projected investment value</span>
-          <strong id="futureResult">$0</strong>
-        </div>
-
       </div>
 
     </section>
 
     <!-- EXPLANATION -->
 
-    <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="future-value-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Future Value Calculator →</strong>
-    <p>Explore the next part of your financial decision.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="compound-interest-calculator">Compound Interest Calculator →</a>
-    <a href="retirement-calculator">Retirement Calculator →</a>
-    <a href="rental-property-calculator">Rental Property Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+    
+
+    <p class="intro calc-description">
+      Estimate how your investments could grow over time.
+      Enter your figures in the input fields to calculate
+      your contributions, investment gains and projected
+      portfolio value in the results box.
+    </p>
 
     <section class="info">
 
@@ -223,6 +211,24 @@
       <p>Contributing $200 per month adds $2,400 in new capital over a year, before any investment gains or losses. Over longer periods, those contributions may also generate returns. The calculator models an assumed annual return and fee rate; real markets fluctuate and future returns are not guaranteed.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="future-value-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Future Value Calculator →</strong>
+    <p>Explore the next part of your financial decision.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="compound-interest-calculator">Compound Interest Calculator →</a>
+    <a href="retirement-calculator">Retirement Calculator →</a>
+    <a href="rental-property-calculator">Rental Property Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
   </div>
 

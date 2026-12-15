@@ -22,6 +22,7 @@
   </div>
 </header>
 
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/investing">Investing calculators →</a></nav>
 <main class="calc-page">
   <div class="container">
 
@@ -29,13 +30,7 @@
 
     <h1>Roth IRA Calculator</h1>
 
-    <p class="intro">
-      Estimate how your Roth IRA could grow over time.
-      Enter your current balance, planned contributions
-      and expected investment return in the white box.
-      The teal box updates automatically to show your
-      projected retirement account value.
-    </p>
+    
 
     <section class="calculator">
 
@@ -83,7 +78,12 @@
 
       <!-- RESULTS -->
 
-      <div class="results investing-results">
+      <div class="results investing-results outlined-results">
+
+        <div class="main-result">
+          <span>Projected Roth IRA value</span>
+          <strong id="futureResult">$0</strong>
+        </div>
 
         <div class="result-grid">
 
@@ -124,33 +124,21 @@
 
         </div>
 
-        <div class="main-result">
-          <span>Projected Roth IRA value</span>
-          <strong id="futureResult">$0</strong>
-        </div>
-
       </div>
 
     </section>
 
     <!-- EXPLANATION -->
 
-    <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="retirement-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Retirement Calculator →</strong>
-    <p>Explore how savings could support retirement goals.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="compound-interest-calculator">Compound Interest Calculator →</a>
-    <a href="investment-return-calculator">Investment Return Calculator →</a>
-    <a href="savings-calculator">Savings Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+    
+
+    <p class="intro calc-description">
+      Estimate how your Roth IRA could grow over time.
+      Enter your current balance, planned contributions
+      and expected investment return in the input fields.
+      The results box updates automatically to show your
+      projected retirement account value.
+    </p>
 
     <section class="info">
 
@@ -270,6 +258,24 @@
       <p>Regular contributions add new money that may generate investment returns in later years. For example, contributing $5,000 at the end of each year adds $25,000 over five years before any investment gains or losses. The calculator models assumed returns and fees, but does not determine your eligibility or enforce IRS contribution limits; check current IRS rules before contributing.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="retirement-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Retirement Calculator →</strong>
+    <p>Explore how savings could support retirement goals.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="compound-interest-calculator">Compound Interest Calculator →</a>
+    <a href="investment-return-calculator">Investment Return Calculator →</a>
+    <a href="savings-calculator">Savings Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
   </div>
 

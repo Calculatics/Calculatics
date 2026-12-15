@@ -22,20 +22,15 @@
     </div>
   </header>
 
-  <main class="calc-page">
+  <nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/business">Business calculators →</a></nav>
+<main class="calc-page">
     <div class="container">
 
       <a class="backlink" href="./">← All calculators</a>
 
       <h1>Business Valuation Calculator</h1>
 
-      <p class="intro">
-        Estimate how much a business could be worth using an
-        earnings multiple. Enter annual EBITDA, your chosen
-        valuation multiple, outstanding debt and cash reserves
-        in the white box. The purple box updates automatically
-        to show the estimated business value.
-      </p>
+      
 
       <section class="calculator">
 
@@ -91,7 +86,12 @@
 
         <!-- RESULTS -->
 
-        <div class="results business-results">
+        <div class="results business-results outlined-results">
+
+          <div class="main-result">
+            <span>Estimated business equity value</span>
+            <strong id="valuationResult">$0</strong>
+          </div>
 
           <div class="result-grid">
 
@@ -127,31 +127,19 @@
 
           </div>
 
-          <div class="main-result">
-            <span>Estimated business equity value</span>
-            <strong id="valuationResult">$0</strong>
-          </div>
-
         </div>
 
       </section>
 
-      <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="roi-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>ROI Calculator →</strong>
-    <p>Measure the return relative to the amount invested.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="profit-margin-calculator">Profit Margin Calculator →</a>
-    <a href="investment-return-calculator">Investment Return Calculator →</a>
-    <a href="business-loan-calculator">Business Loan Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+      
+
+    <p class="intro calc-description">
+        Estimate how much a business could be worth using an
+        earnings multiple. Enter annual EBITDA, your chosen
+        valuation multiple, outstanding debt and cash reserves
+        in the input fields. The results box updates automatically
+        to show the estimated business value.
+      </p>
 
     <section class="info">
 
@@ -243,6 +231,24 @@
       <p>Enterprise value estimates the value of the operating business before adjusting for its financing. Equity value estimates the amount attributable to owners after adjusting for debt and cash. For example, a $500,000 enterprise value with $80,000 of debt and $20,000 of cash produces an estimated $440,000 equity value, assuming those are the relevant balances.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="roi-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>ROI Calculator →</strong>
+    <p>Measure the return relative to the amount invested.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="profit-margin-calculator">Profit Margin Calculator →</a>
+    <a href="investment-return-calculator">Investment Return Calculator →</a>
+    <a href="business-loan-calculator">Business Loan Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
     </div>
   

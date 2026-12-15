@@ -23,7 +23,8 @@
   </header>
 
 
-  <main class="calc-page">
+  <nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/finance">Finance calculators →</a></nav>
+<main class="calc-page">
 
     <div class="container">
 
@@ -33,14 +34,7 @@
 
       <h1>Debt Payoff Calculator</h1>
 
-      <p class="intro">
-        See how making extra monthly payments could help you pay off
-        your debt sooner and reduce the interest you pay.
-        <br><br>
-        Enter your debt balance, interest rate, current monthly payment
-        and extra monthly payment in the white box. The green box
-        compares your current repayment plan with the faster payoff plan.
-      </p>
+      
 
 
       <section class="calculator">
@@ -101,7 +95,13 @@
 
         <!-- RESULTS -->
 
-        <div class="results finance-results">
+        <div class="results finance-results outlined-results">
+
+          <div class="main-result">
+            <span>Estimated interest saved</span>
+            <strong id="interestSaved">$0</strong>
+          </div>
+
 
           <div class="result-grid">
 
@@ -137,33 +137,21 @@
 
           </div>
 
-
-          <div class="main-result">
-            <span>Estimated interest saved</span>
-            <strong id="interestSaved">$0</strong>
-          </div>
-
         </div>
 
       </section>
 
 
-      <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="budget-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Budget Calculator →</strong>
-    <p>See how this decision fits into your monthly finances.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="credit-card-payoff-calculator">Credit Card Payoff Calculator →</a>
-    <a href="savings-calculator">Savings Calculator →</a>
-    <a href="investment-calculator">Investment Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+      
+
+    <p class="intro calc-description">
+        See how making extra monthly payments could help you pay off
+        your debt sooner and reduce the interest you pay.
+        <br><br>
+        Enter your debt balance, interest rate, current monthly payment
+        and extra monthly payment in the input fields. The results box
+        compares your current repayment plan with the faster payoff plan.
+      </p>
 
     <section class="info">
 
@@ -202,6 +190,24 @@
       <p>Paying more than the regular monthly amount reduces principal faster, leaving a smaller balance on which future interest accrues. For example, adding $50 to a $200 monthly payment increases the amount available for debt repayment to $250, assuming no additional charges. This calculator models one balance at one interest rate rather than multiple debts with different APRs.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="budget-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Budget Calculator →</strong>
+    <p>See how this decision fits into your monthly finances.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="credit-card-payoff-calculator">Credit Card Payoff Calculator →</a>
+    <a href="savings-calculator">Savings Calculator →</a>
+    <a href="investment-calculator">Investment Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
     </div>
 

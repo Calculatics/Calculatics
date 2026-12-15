@@ -12,6 +12,34 @@
 <link rel="canonical" href="https://calculatics.com/loan-calculator">
 
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Loan calculator input-layout pilot — scoped to this page. */
+    .loan-input-preview {
+      background: #edf1f5;
+    }
+    .loan-input-preview input {
+      background: #fff;
+      border-color: #d1d7df;
+      min-width: 0;
+    }
+    @media (max-width: 600px) {
+      .loan-input-preview {
+        padding: 14px;
+        gap: 8px;
+      }
+      .loan-input-preview > label {
+        grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+        align-items: center;
+        gap: 10px;
+        line-height: 1.35;
+      }
+      .loan-input-preview > label > input {
+        height: 44px;
+        padding-inline: 10px;
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -24,7 +52,8 @@
   </header>
 
 
-  <main class="calc-page">
+  <nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/finance">Finance calculators →</a></nav>
+<main class="calc-page">
 
     <div class="container">
 
@@ -34,20 +63,14 @@
 
       <h1>Loan Calculator</h1>
 
-      <p class="intro">
-        Calculate the monthly payment and total cost of a fixed-rate loan.
-        <br><br>
-        Enter the loan amount, interest rate and loan term in the white box.
-        The green box shows your estimated monthly payment, total interest
-        and total amount repaid.
-      </p>
+      
 
 
       <section class="calculator">
 
         <!-- INPUTS -->
 
-        <div class="form">
+        <div class="form loan-input-preview">
 
           <label>
             Loan amount ($)
@@ -89,7 +112,13 @@
 
         <!-- RESULTS -->
 
-        <div class="results finance-results">
+        <div class="results finance-results outlined-results">
+
+          <div class="main-result">
+            <span>Estimated monthly payment</span>
+            <strong id="monthlyPayment">$0</strong>
+          </div>
+
 
           <div class="result-grid">
 
@@ -115,33 +144,20 @@
 
           </div>
 
-
-          <div class="main-result">
-            <span>Estimated monthly payment</span>
-            <strong id="monthlyPayment">$0</strong>
-          </div>
-
         </div>
 
       </section>
 
 
-      <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="budget-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Budget Calculator →</strong>
-    <p>See how this decision fits into your monthly finances.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="loan-interest-calculator">Loan Interest Calculator →</a>
-    <a href="debt-payoff-calculator">Debt Payoff Calculator →</a>
-    <a href="car-affordability-calculator">Car Affordability Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+      
+
+    <p class="intro calc-description">
+        Calculate the monthly payment and total cost of a fixed-rate loan.
+        <br><br>
+        Enter the loan amount, interest rate and loan term in the input fields.
+        The results box shows your estimated monthly payment, total interest
+        and total amount repaid.
+      </p>
 
     <section class="info">
 
@@ -174,6 +190,24 @@
       <p>A higher annual interest rate generally increases both monthly payments and total interest on a fixed-rate loan. Extending the repayment term can reduce the monthly payment but usually increases interest paid over time. Compare the total repayment amount as well as the monthly figure when considering loan options.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="budget-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Budget Calculator →</strong>
+    <p>See how this decision fits into your monthly finances.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="loan-interest-calculator">Loan Interest Calculator →</a>
+    <a href="debt-payoff-calculator">Debt Payoff Calculator →</a>
+    <a href="car-affordability-calculator">Car Affordability Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
     </div>
 

@@ -102,7 +102,7 @@
       }
     }
   
-    /* Desktop only: inputs on the left, blue results on the right. */
+    /* Desktop only: inputs on the left, outlined results on the right. */
     @media (min-width: 901px) {
       .trading-desktop-workspace {
         display: grid;
@@ -129,6 +129,7 @@
   </div>
 </header>
 
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/trading">Trading calculators →</a></nav>
 <main class="calc-page">
   <div class="container">
 
@@ -136,11 +137,7 @@
 
     <h1>Risk Percentage Calculator</h1>
 
-    <p class="intro">
-      Calculate the percentage of your trading account
-      at risk based on your account balance, entry price,
-      stop-loss price and position size.
-    </p>
+    
 
     <div class="trading-desktop-workspace">
     <div class="risk-form">
@@ -176,7 +173,12 @@
 
     </div>
 
-    <div class="risk-results" aria-live="polite">
+    <div class="risk-results outlined-results trading-results" aria-live="polite">
+
+      <div class="main-result">
+        <span>Account Risk Percentage</span>
+        <strong id="riskPercent">1.00%</strong>
+      </div>
 
       <div class="result-grid">
 
@@ -212,32 +214,18 @@
 
       </div>
 
-      <div class="main-result">
-        <span>Account Risk Percentage</span>
-        <strong id="riskPercent">1.00%</strong>
-      </div>
-
     </div>
     </div>
 
     <p class="risk-warning" id="warning" role="status"></p>
 
-    <!-- Calculator journey: contextual internal links -->
-<section class="calc-journey" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">What to calculate next?</h2>
-  <a class="calc-journey-primary" href="position-size-calculator">
-    <span class="calc-journey-eyebrow">Suggested next step</span>
-    <strong>Position Size Calculator →</strong>
-    <p>Calculate a position size based on your planned trade risk.</p>
-  </a>
-  <h3>Other useful calculators</h3>
-  <div class="calc-journey-list">
-    <a href="risk-reward-calculator">Risk Reward Calculator →</a>
-    <a href="leverage-calculator">Leverage Calculator →</a>
-    <a href="budget-calculator">Budget Calculator →</a>
-  </div>
-</section>
-<!-- End calculator journey -->
+    
+
+    <p class="intro calc-description">
+      Calculate the percentage of your trading account
+      at risk based on your account balance, entry price,
+      stop-loss price and position size.
+    </p>
 
     <section class="info">
 
@@ -357,6 +345,24 @@
       <p>Account risk percentage measures the potential stop-loss loss against your account balance, not the full value of your position. For example, a $50 planned loss on a $5,000 account represents 1% account risk. Actual losses can be higher because of slippage, gaps and trading costs.</p>
 
     </section>
+
+    <!-- Calculator journey: contextual internal links -->
+<section class="calc-journey" aria-labelledby="journey-heading">
+  <h2 id="journey-heading">What to calculate next?</h2>
+  <a class="calc-journey-primary" href="position-size-calculator">
+    <span class="calc-journey-eyebrow">Suggested next step</span>
+    <strong>Position Size Calculator →</strong>
+    <p>Calculate a position size based on your planned trade risk.</p>
+  </a>
+  <h3>Other useful calculators</h3>
+  <div class="calc-journey-list">
+    <a href="risk-reward-calculator">Risk Reward Calculator →</a>
+    <a href="leverage-calculator">Leverage Calculator →</a>
+    <a href="budget-calculator">Budget Calculator →</a>
+  </div>
+</section>
+<!-- End calculator journey -->
+
 
   </div>
 
