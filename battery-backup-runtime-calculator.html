@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Backup &amp; Runtime Calculator | Calculatics</title>
+<meta name="description" content="Estimate battery backup runtime in hours and required battery capacity for a target duration using average power demand and efficiency.">
+<link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://calculatics.com/battery-backup-runtime-calculator">
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/energy">Energy calculators →</a></nav>
+<main class="calc-page">
+  <div class="container">
+    <a class="backlink" href="energy">← Energy calculators</a>
+    <h1>Battery Backup &amp; Runtime Calculator</h1>
+    <section class="calculator">
+      <div class="form">
+        <label for="capacity">Nominal battery capacity (kWh)<input id="capacity" type="number" inputmode="decimal" value="5" min="0.001" max="10000" step="0.001"></label>
+        <label for="load">Average total load (watts)<input id="load" type="number" inputmode="decimal" value="500" min="1" max="1000000" step="1"></label>
+        <label for="usable">Usable battery capacity (%)<input id="usable" type="number" inputmode="decimal" value="80" min="1" max="100" step="0.1"></label>
+        <label for="eff">Discharge/inverter efficiency (%)<input id="eff" type="number" inputmode="decimal" value="90" min="1" max="100" step="0.1"></label>
+        <label for="target">Desired backup time (hours)<input id="target" type="number" inputmode="decimal" value="8" min="0.01" max="10000" step="0.01"></label>
+        <p class="energy-input-error" id="error" role="status"></p>
+      </div>
+      <div class="results energy-results outlined-results" aria-live="polite">
+        <div class="main-result"><span>Estimated backup runtime</span><strong id="runtime">—</strong></div>
+        <div class="result-grid"><div><span>Required nominal battery capacity</span><strong id="required">—</strong></div>
+          <div><span>Usable stored energy</span><strong id="usableEnergy">—</strong></div>
+          <div><span>Energy available to load</span><strong id="delivered">—</strong></div>
+          <div><span>Energy needed for target duration</span><strong id="targetEnergy">—</strong></div>
+          <div><span>Additional nominal capacity needed</span><strong id="extra">—</strong></div></div>
+      </div>
+    </section>
+    <p class="intro calc-description">Estimate how long a battery will support an average electrical load and the battery capacity required for your desired backup duration. Example inputs are illustrative, not current prices or equipment specifications.</p>
+    <section class="info">
+      <h2>How battery backup runtime is calculated</h2><p>Multiply nominal battery capacity by the usable proportion and discharge/inverter efficiency to estimate electricity available to the load. Divide that energy in kWh by average load in kW to estimate runtime. Required nominal capacity equals target duration multiplied by load in kW, divided by the usable proportion and efficiency.</p>
+      <h2>Worked example</h2><p>A 5 kWh battery with 80% usable capacity and 90% discharge efficiency supplies 3.6 kWh to a 500 W average load, giving approximately 7.2 hours of runtime. Eight hours requires about 5.56 kWh of nominal capacity.</p>
+      <h2>What this calculator cannot determine</h2><p>This is an energy-only estimate, not an electrical system sizing or safety assessment. It does not check battery power limits, surge loads, inverter compatibility, battery age, temperature, standby power or backup-system installation requirements. Use actual average demand including system overhead. Do not rely on the estimate for critical medical or safety equipment. If capacity is already rated usable, enter 100% usable capacity to avoid double-counting its reserve.</p>
+    </section>
+    <section class="calc-journey" aria-labelledby="journey-heading">
+      <h2 id="journey-heading">What to calculate next?</h2>
+      <a class="calc-journey-primary" href="home-battery-payback-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Home Battery Payback Calculator →</strong><p>Estimate whether charging a home battery at a cheaper electricity rate and using it at a more expensive rate could recover its installation cost.</p></a>
+      <h3>Other useful calculators</h3><div class="calc-journey-list"><a href="solar-battery-payback-calculator">Solar Battery Payback Calculator →</a><a href="heat-pump-vs-gas-furnace-calculator">Heat Pump vs Gas Furnace Calculator →</a><a href="budget-calculator">Budget Calculator →</a></div>
+    </section>
+  </div>
+</main>
+<footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const kwh=n=>fmt(n)+" kWh";
+const years=n=>fmt(n)+" years";
+const rate=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:3,maximumFractionDigits:3});
+const model=function(v){const usable=v.capacity*v.usable/100,delivered=usable*v.eff/100,power=v.load/1000,targetEnergy=power*v.target,required=targetEnergy/(v.usable/100*v.eff/100);return {runtime:fmt(delivered/power)+" hours",required:kwh(required),usableEnergy:kwh(usable),delivered:kwh(delivered),targetEnergy:kwh(targetEnergy),extra:kwh(Math.max(0,required-v.capacity))};};
+const fields=["capacity","load","usable","eff","target"];
+const outputs=["runtime","required","usableEnergy","delivered","targetEnergy","extra"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){
+   el("error").textContent="Enter valid values within the allowed ranges.";
+   outputs.forEach(id=>el(id).textContent="—");return;
+ }
+ el("error").textContent="";
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script>
+</body>
+</html>

@@ -114,5 +114,5 @@ if (menuButton && categoryNavigation) {
   categoryNavigation.addEventListener("click", event => { if (event.target.closest("a")) setMenuOpen(false); });
   document.addEventListener("click", event => { if (!menuButton.contains(event.target) && !categoryNavigation.contains(event.target)) setMenuOpen(false); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") { setMenuOpen(false); menuButton.focus(); } });
-  window.matchMedia("(min-width:700px)").addEventListener("change", () => setMenuOpen(false));
+  window.matchMedia("(min-width:960px)").addEventListener("change", () => setMenuOpen(false));
 }
