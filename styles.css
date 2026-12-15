@@ -1236,7 +1236,7 @@
 
 /* Energy category and expanded homepage navigation. */
 .category-energy .category-icon { color:#927000; background:#fef9c3; }
-.energy-hub-grid .cars-hub-card:hover { border-color:#eab308; }
+.energy-hub-grid .cars-hub-card:hover, .energy-hub-grid .cars-hub-card:focus-visible { border-color:#eab308; }
 .energy-hub-grid .cars-hub-card span { color:#927000; }
 .energy-input-error { margin:0; color:#b91c1c; font-size:13px; }
 .energy-input-error:empty { display:none; }
