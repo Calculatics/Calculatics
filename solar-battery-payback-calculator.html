@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Battery Payback Calculator | Calculatics</title>
+<meta name="description" content="Calculate incremental solar battery savings, payback and break-even cost using surplus solar generation, export rates and electricity prices.">
+<link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://calculatics.com/solar-battery-payback-calculator">
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/energy">Energy calculators →</a></nav>
+<main class="calc-page">
+  <div class="container">
+    <a class="backlink" href="energy">← Energy calculators</a>
+    <h1>Solar Battery Payback Calculator</h1>
+    <section class="calculator">
+      <div class="form">
+        <label for="cost">Installed battery cost ($)<input id="cost" type="number" inputmode="decimal" value="6000" min="0" max="1000000" step="1"></label>
+        <label for="capacity">Usable battery output capacity (kWh)<input id="capacity" type="number" inputmode="decimal" value="10" min="0.01" max="10000" step="0.01"></label>
+        <label for="surplus">Surplus solar per charging day (kWh)<input id="surplus" type="number" inputmode="decimal" value="10" min="0" max="10000" step="0.01"></label>
+        <label for="demand">Later electricity demand per day (kWh)<input id="demand" type="number" inputmode="decimal" value="10" min="0" max="10000" step="0.01"></label>
+        <label for="importRate">Grid import price ($/kWh)<input id="importRate" type="number" inputmode="decimal" value="0.3" min="0" max="100" step="0.001"></label>
+        <label for="exportRate">Solar export credit ($/kWh)<input id="exportRate" type="number" inputmode="decimal" value="0.05" min="0" max="100" step="0.001"></label>
+        <label for="eff">Round-trip efficiency (%)<input id="eff" type="number" inputmode="decimal" value="90" min="1" max="100" step="0.1"></label>
+        <label for="days">Solar charging days per year<input id="days" type="number" inputmode="decimal" value="300" min="0" max="365" step="1"></label>
+        <label for="maintenance">Annual extra running costs ($)<input id="maintenance" type="number" inputmode="decimal" value="0" min="0" max="100000" step="1"></label>
+        <label for="years">Comparison period (years)<input id="years" type="number" inputmode="decimal" value="10" min="1" max="50" step="1"></label>
+        <p class="energy-input-error" id="error" role="status"></p>
+      </div>
+      <div class="results energy-results outlined-results" aria-live="polite">
+        <div class="main-result"><span>Simple payback period</span><strong id="payback">—</strong></div>
+        <div class="result-grid"><div><span>Annual net savings</span><strong id="annual">—</strong></div>
+          <div><span>Average monthly net savings</span><strong id="monthly">—</strong></div>
+          <div><span>Annual surplus diverted</span><strong id="stored">—</strong></div>
+          <div><span>Annual battery electricity used</span><strong id="delivered">—</strong></div>
+          <div><span>Annual import cost avoided</span><strong id="avoided">—</strong></div>
+          <div><span>Annual export credit forgone</span><strong id="exportLost">—</strong></div>
+          <div><span>Net savings over chosen period</span><strong id="net">—</strong></div>
+          <div><span>Break-even installation cost</span><strong id="breakEven">—</strong></div></div>
+      </div>
+    </section>
+    <p class="intro calc-description">Estimate the additional savings of adding a battery to an existing solar system instead of exporting unused solar electricity. Example inputs are illustrative, not current prices or equipment specifications.</p>
+    <section class="info">
+      <h2>How solar battery payback is calculated</h2><p>The usable daily battery output is limited by available surplus solar after efficiency losses, battery output capacity and later household demand. The value of the electricity supplied by the battery is the avoided import cost, less the credit that would have been earned for exporting the diverted solar electricity. Subtract additional annual running costs and divide installed cost by positive net savings.</p>
+      <h2>Worked example</h2><p>With 10 kWh of surplus solar available on 300 days, 90% round-trip efficiency, enough battery capacity and later demand, the battery delivers 2,700 kWh annually. At $0.30 import and $0.05 export, the annual net savings before additional costs are $660, giving a $6,000 battery a payback of about 9.09 years.</p>
+      <h2>Limitations</h2><p>Use only solar electricity that would otherwise be exported, and later demand that would otherwise be imported. Enter zero export credit if unused generation earns nothing. Use representative charging-day averages; actual seasonal generation and load timing can reduce savings. This estimate excludes grid charging, demand charges, financing, degradation and replacement.</p>
+    </section>
+    <section class="calc-journey" aria-labelledby="journey-heading">
+      <h2 id="journey-heading">What to calculate next?</h2>
+      <a class="calc-journey-primary" href="home-battery-payback-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Home Battery Payback Calculator →</strong><p>Estimate whether charging a home battery at a cheaper electricity rate and using it at a more expensive rate could recover its installation cost.</p></a>
+      <h3>Other useful calculators</h3><div class="calc-journey-list"><a href="battery-backup-runtime-calculator">Battery Backup &amp; Runtime Calculator →</a><a href="heat-pump-vs-gas-furnace-calculator">Heat Pump vs Gas Furnace Calculator →</a><a href="budget-calculator">Budget Calculator →</a></div>
+    </section>
+  </div>
+</main>
+<footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const kwh=n=>fmt(n)+" kWh";
+const years=n=>fmt(n)+" years";
+const rate=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:3,maximumFractionDigits:3});
+const model=function(v){const e=v.eff/100,delivered=Math.min(v.capacity,v.demand,v.surplus*e)*v.days,stored=delivered/e,avoided=delivered*v.importRate,exportLost=stored*v.exportRate,annual=avoided-exportLost-v.maintenance;return {payback:annual>0?years(v.cost/annual):"No savings-based payback",annual:money(annual),monthly:money(annual/12),stored:kwh(stored),delivered:kwh(delivered),avoided:money(avoided),exportLost:money(exportLost),net:money(annual*v.years-v.cost),breakEven:money(Math.max(0,annual*v.years))};};
+const fields=["cost","capacity","surplus","demand","importRate","exportRate","eff","days","maintenance","years"];
+const outputs=["payback","annual","monthly","stored","delivered","avoided","exportLost","net","breakEven"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){
+   el("error").textContent="Enter valid values within the allowed ranges.";
+   outputs.forEach(id=>el(id).textContent="—");return;
+ }
+ el("error").textContent="";
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script>
+</body>
+</html>

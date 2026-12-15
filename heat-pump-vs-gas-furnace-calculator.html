@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Pump vs Gas Furnace Calculator | Calculatics</title>
+<meta name="description" content="Compare annual heating running costs for an electric heat pump and gas furnace using your gas consumption, energy prices and seasonal efficiencies.">
+<link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://calculatics.com/heat-pump-vs-gas-furnace-calculator">
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/energy">Energy calculators →</a></nav>
+<main class="calc-page">
+  <div class="container">
+    <a class="backlink" href="energy">← Energy calculators</a>
+    <h1>Heat Pump vs Gas Furnace Calculator</h1>
+    <section class="calculator">
+      <div class="form">
+        <label for="therms">Annual gas used for heating (therms)<input id="therms" type="number" inputmode="decimal" value="600" min="0" max="1000000" step="1"></label>
+        <label for="gas">Gas price ($/therm)<input id="gas" type="number" inputmode="decimal" value="1.5" min="0" max="100" step="0.001"></label>
+        <label for="electric">Electricity price ($/kWh)<input id="electric" type="number" inputmode="decimal" value="0.16" min="0" max="100" step="0.001"></label>
+        <label for="afue">Gas furnace efficiency (AFUE %)<input id="afue" type="number" inputmode="decimal" value="90" min="1" max="100" step="0.1"></label>
+        <label for="cop">Heat pump seasonal COP<input id="cop" type="number" inputmode="decimal" value="3" min="0.1" max="10" step="0.01"></label>
+        <p class="energy-input-error" id="error" role="status"></p>
+      </div>
+      <div class="results energy-results outlined-results" aria-live="polite">
+        <div class="main-result"><span>Annual heat pump savings</span><strong id="savings">—</strong></div>
+        <div class="result-grid"><div><span>Annual gas furnace cost</span><strong id="gasCost">—</strong></div>
+          <div><span>Annual heat pump cost</span><strong id="hpCost">—</strong></div>
+          <div><span>Annual useful heat</span><strong id="heat">—</strong></div>
+          <div><span>Heat pump electricity use</span><strong id="power">—</strong></div>
+          <div><span>Average monthly savings</span><strong id="monthly">—</strong></div>
+          <div><span>Break-even electricity price</span><strong id="breakEven">—</strong></div></div>
+      </div>
+    </section>
+    <p class="intro calc-description">Compare the estimated operating cost of an electric heat pump and a natural gas furnace supplying the same annual amount of useful heat. Example inputs are illustrative, not current prices or equipment specifications.</p>
+    <section class="info">
+      <h2>How heating running costs are compared</h2><p>One therm of natural gas is 100,000 Btu, equivalent to approximately 29.3 kWh of energy. Multiply gas consumption by this conversion and the furnace annual fuel utilization efficiency (AFUE) to estimate useful heat. Divide useful heat by the heat pump's seasonal coefficient of performance (COP) to calculate electricity consumption. Multiply each fuel's consumption by its unit price. The break-even electricity price is the price at which both systems have equal variable fuel costs.</p>
+      <h2>Worked example</h2><p>A furnace using 600 therms a year at 90% AFUE delivers about 15,826 kWh of useful heat. At $1.50 per therm its gas cost is $900. A heat pump with a seasonal COP of 3 uses about 5,275 kWh, costing approximately $844 at $0.16/kWh, or about $56 less per year.</p>
+      <h2>Limitations</h2><p>Use gas consumption for space heating only; exclude hot water, cooking or other appliances. Seasonal COP should reflect your climate and actual heating system, including supplemental electric heat if applicable. The comparison excludes installation, cooling, gas fixed charges, maintenance and furnace blower electricity. It does not determine whether a heat pump can heat your home adequately.</p>
+      <h2>Conversion and efficiency references</h2><p><a href="https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php">U.S. Energy Information Administration: British thermal units</a>; <a href="https://www.energy.gov/sites/prod/files/2014/01/f6/homeHeating.pdf">U.S. Department of Energy: Home heating</a>.</p>
+    </section>
+    <section class="calc-journey" aria-labelledby="journey-heading">
+      <h2 id="journey-heading">What to calculate next?</h2>
+      <a class="calc-journey-primary" href="home-battery-payback-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Home Battery Payback Calculator →</strong><p>Estimate whether charging a home battery at a cheaper electricity rate and using it at a more expensive rate could recover its installation cost.</p></a>
+      <h3>Other useful calculators</h3><div class="calc-journey-list"><a href="solar-battery-payback-calculator">Solar Battery Payback Calculator →</a><a href="battery-backup-runtime-calculator">Battery Backup &amp; Runtime Calculator →</a><a href="budget-calculator">Budget Calculator →</a></div>
+    </section>
+  </div>
+</main>
+<footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const kwh=n=>fmt(n)+" kWh";
+const years=n=>fmt(n)+" years";
+const rate=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:3,maximumFractionDigits:3});
+const model=function(v){const heat=v.therms*(100000/3412)*v.afue/100,power=heat/v.cop,gasCost=v.therms*v.gas,hpCost=power*v.electric,savings=gasCost-hpCost;return {savings:money(savings),gasCost:money(gasCost),hpCost:money(hpCost),heat:kwh(heat),power:kwh(power),monthly:money(savings/12),breakEven:rate(v.gas*v.cop/((100000/3412)*v.afue/100))+"/kWh"};};
+const fields=["therms","gas","electric","afue","cop"];
+const outputs=["savings","gasCost","hpCost","heat","power","monthly","breakEven"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){
+   el("error").textContent="Enter valid values within the allowed ranges.";
+   outputs.forEach(id=>el(id).textContent="—");return;
+ }
+ el("error").textContent="";
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script>
+</body>
+</html>
