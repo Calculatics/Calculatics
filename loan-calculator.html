@@ -12,6 +12,34 @@
 <link rel="canonical" href="https://calculatics.com/loan-calculator">
 
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Loan calculator input-layout pilot — scoped to this page. */
+    .loan-input-preview {
+      background: #edf1f5;
+    }
+    .loan-input-preview input {
+      background: #fff;
+      border-color: #d1d7df;
+      min-width: 0;
+    }
+    @media (max-width: 600px) {
+      .loan-input-preview {
+        padding: 14px;
+        gap: 8px;
+      }
+      .loan-input-preview > label {
+        grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+        align-items: center;
+        gap: 10px;
+        line-height: 1.35;
+      }
+      .loan-input-preview > label > input {
+        height: 44px;
+        padding-inline: 10px;
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -37,7 +65,7 @@
       <p class="intro">
         Calculate the monthly payment and total cost of a fixed-rate loan.
         <br><br>
-        Enter the loan amount, interest rate and loan term in the white box.
+        Enter the loan amount, interest rate and loan term in the input fields.
         The results box shows your estimated monthly payment, total interest
         and total amount repaid.
       </p>
@@ -47,7 +75,7 @@
 
         <!-- INPUTS -->
 
-        <div class="form">
+        <div class="form loan-input-preview">
 
           <label>
             Loan amount ($)
