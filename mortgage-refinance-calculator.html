@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Refinance Calculator | Calculatics</title><meta name="description" content="Compare mortgage refinancing costs, principal and interest payments, remaining balances and net break-even over your chosen period.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/mortgage-refinance-calculator">
+</head><body><header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/property">Property calculators →</a></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="property">← Property calculators</a><h1>Mortgage Refinance Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="balance">Current mortgage balance ($)<input id="balance" type="number" inputmode="decimal" value="250000" min="1" max="100000000" step="1"></label>
+<label for="oldRate">Current annual interest rate (%)<input id="oldRate" type="number" inputmode="decimal" value="6.5" min="0" max="40" step="0.01"></label>
+<label for="oldTerm">Remaining term (years)<input id="oldTerm" type="number" inputmode="decimal" value="25" min="0.083333" max="50" step="0.01"></label>
+<label for="newRate">New annual interest rate (%)<input id="newRate" type="number" inputmode="decimal" value="5.5" min="0" max="40" step="0.01"></label>
+<label for="newTerm">New loan term (years)<input id="newTerm" type="number" inputmode="decimal" value="25" min="0.083333" max="50" step="0.01"></label>
+<label for="fees">Total refinancing costs ($)<input id="fees" type="number" inputmode="decimal" value="4000" min="0" max="10000000" step="1"></label>
+<label for="financed">Costs added to new loan ($)<input id="financed" type="number" inputmode="decimal" value="0" min="0" max="10000000" step="1"></label>
+<label for="horizon">Comparison period (years)<input id="horizon" type="number" inputmode="decimal" value="5" min="0.083333" max="50" step="0.01"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results property-results outlined-results" aria-live="polite"><div class="main-result"><span>Net savings over comparison period</span><strong id="net">—</strong></div><div class="result-grid"><div><span>First net break-even</span><strong id="breakEven">—</strong></div>
+<div><span>Current monthly payment (P&amp;I)</span><strong id="oldPayment">—</strong></div>
+<div><span>New monthly payment (P&amp;I)</span><strong id="newPayment">—</strong></div>
+<div><span>Initial monthly payment savings</span><strong id="monthly">—</strong></div>
+<div><span>Upfront refinancing costs</span><strong id="upfront">—</strong></div>
+<div><span>Current loan balance at period end</span><strong id="oldRemaining">—</strong></div>
+<div><span>New loan balance at period end</span><strong id="newRemaining">—</strong></div>
+<div><span>Interest keeping current loan (period)</span><strong id="oldInterest">—</strong></div>
+<div><span>Interest after refinancing (period)</span><strong id="newInterest">—</strong></div>
+<div><span>Net savings over full loan terms</span><strong id="lifetime">—</strong></div></div></div></section>
+<p class="intro calc-description">Compare keeping your current mortgage with refinancing. See both monthly payment changes and the net cost difference after closing costs and remaining loan balances. Example inputs are illustrative.</p>
+<section class="info"><h2>How mortgage refinancing savings are calculated</h2><p>The calculator uses fixed-rate amortization for each loan, including interest on any closing costs added to the new loan. For each month, interest equals the outstanding principal multiplied by the annual rate divided by 12. The rest of the payment reduces principal. Loan terms and comparison periods are rounded to the nearest whole month.</p>
+<h2>Why a lower payment may not mean savings</h2><p>Net savings compare the total principal and interest payments plus the remaining balance of each loan over the same period, subtracting upfront costs from the refinance outcome. With the same starting mortgage debt and no cash-out, this is equivalent to current-loan interest minus new-loan interest minus all refinancing costs. The remaining balances are shown so you can see the effect of changing the loan term.</p>
+<h2>When does refinancing break even?</h2><p>First net break-even is the earliest month when the interest saved covers refinancing costs. This is different from simply dividing closing costs by the initial monthly payment saving. A longer loan term can cause savings to reverse later, so check both the chosen period and full-term comparison.</p>
+<h2>Worked example</h2><p>For a $250,000 balance with 25 years remaining at 6.5%, refinancing to 5.5% for 25 years with $4,000 in upfront fees lowers monthly principal and interest from about $1,688 to $1,535. The estimated net break-even is 20 months and net savings over five years are about $8,395. These figures are illustrative, not current mortgage offers.</p><h2>Limitations</h2><p>Compare fixed-rate, fully amortizing loans with monthly payments and no extra principal payments or cash-out. Enter all net refinancing costs, including applicable exit charges and lender credits. Upfront costs include the portion not financed. This excludes taxes, insurance, mortgage insurance, opportunity cost, escrow timing, tax effects and future rate changes. Use actual lender offers; the result is an estimate rather than a recommendation.</p>
+<h2>Further reading</h2><p><a href="https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/">CFPB: mortgage amortization</a> and <a href="https://files.consumerfinance.gov/f/documents/cfpb_should_i_refinance_handout.pdf">CFPB: Should I refinance?</a>.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="mortgage-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Mortgage Calculator →</strong><p>Estimate monthly principal, interest, taxes and insurance.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="mortgage-payoff-calculator">Mortgage Payoff Calculator →</a><a href="extra-mortgage-payment-calculator">Extra Mortgage Payment Calculator →</a><a href="budget-calculator">Budget Calculator →</a></div></section>
+</div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>(Math.abs(n)<0.005?0:n).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const model=function(v){
+ const oldN=Math.max(1,Math.round(v.oldTerm*12)),newN=Math.max(1,Math.round(v.newTerm*12)),h=Math.max(1,Math.round(v.horizon*12)),upfront=v.fees-v.financed;
+ function loan(principal,rate,n){const r=rate/1200;return {balance:principal,r,payment:r===0?principal/n:principal*r/(-Math.expm1(-n*Math.log1p(r))),n,paid:0,interest:0};}
+ const a=loan(v.balance,v.oldRate,oldN),b=loan(v.balance+v.financed,v.newRate,newN);
+ function advance(l,m){if(l.balance<=0)return;const interest=l.balance*l.r, payment=m>=l.n?l.balance+interest:Math.min(l.payment,l.balance+interest);l.paid+=payment;l.interest+=interest;l.balance=Math.max(0,l.balance+interest-payment);if(m>=l.n)l.balance=0;}
+ let first=null,atH=null,lifetime=0;const max=Math.max(oldN,newN,h);
+ for(let m=1;m<=max;m++){advance(a,m);advance(b,m);const saving=a.interest-b.interest-v.fees;if(first===null&&saving>=-0.005&&(v.fees>0||saving>=0.005))first=m;if(m===h)atH={saving,oldRemaining:a.balance,newRemaining:b.balance,oldInterest:a.interest,newInterest:b.interest};if(m===Math.max(oldN,newN))lifetime=saving;}
+ return {net:money(atH.saving),breakEven:first===null?"No net break-even":first===1?"1 month":fmt(first)+" months",oldPayment:money(a.payment),newPayment:money(b.payment),monthly:money(a.payment-b.payment),upfront:money(upfront),oldRemaining:money(atH.oldRemaining),newRemaining:money(atH.newRemaining),oldInterest:money(atH.oldInterest),newInterest:money(atH.newInterest),lifetime:money(lifetime)};
+};
+const fields=["balance","oldRate","oldTerm","newRate","newTerm","fees","financed","horizon"];
+const outputs=["net","breakEven","oldPayment","newPayment","monthly","upfront","oldRemaining","newRemaining","oldInterest","newInterest","lifetime"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){el("error").textContent="Enter valid values within the allowed ranges.";outputs.forEach(id=>el(id).textContent="—");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ if(v.financed>v.fees){el("error").textContent="Costs added to the new loan cannot exceed total refinancing costs.";outputs.forEach(id=>el(id).textContent="—");return;}
+ el("error").textContent="";
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>
