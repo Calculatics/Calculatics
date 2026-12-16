@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Average Price Calculator | Calculatics</title><meta name="description" content="Calculate your new weighted average crypto purchase price after an additional purchase and the amount needed to reach a target average price.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/crypto-average-price-calculator">
+</head><body><header class="site-header"><div class="container nav"><a class="brand" href="./">Calculatics.com</a><a class="back" href="./">← All calculators</a></div></header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/crypto">Crypto calculators →</a></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="crypto">← Crypto calculators</a><h1>Crypto Average Price Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="holding">Current coins held<input id="holding" type="number" inputmode="decimal" value="2" min="1e-12" max="1000000000000" step="any"></label>
+<label for="average">Current average cost per coin ($)<input id="average" type="number" inputmode="decimal" value="3000" min="1e-12" max="1000000000000" step="any"></label>
+<label for="newPrice">New purchase price per coin ($)<input id="newPrice" type="number" inputmode="decimal" value="2000" min="1e-12" max="1000000000000" step="any"></label>
+<label for="spend">Additional purchase budget ($)<input id="spend" type="number" inputmode="decimal" value="1000" min="0" max="1000000000000" step="any"></label>
+<label for="fee">Purchase fee (% of budget)<input id="fee" type="number" inputmode="decimal" value="0" min="0" max="99.99" step="any"></label>
+<label for="target">Target average cost per coin ($)<input id="target" type="number" inputmode="decimal" value="2500" min="1e-12" max="1000000000000" step="any"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results crypto-results outlined-results" aria-live="polite"><div class="main-result"><span>New average cost per coin</span><strong id="updated">—</strong></div><div class="result-grid">
+<div><span>Budget needed to reach target average</span><strong id="needed">—</strong></div>
+<div><span>Additional coins purchased</span><strong id="newCoins">—</strong></div>
+<div><span>Total coins held</span><strong id="totalCoins">—</strong></div>
+<div><span>Total cost including purchase fees</span><strong id="cost">—</strong></div>
+<div><span>Fee on planned purchase</span><strong id="feeCost">—</strong></div>
+<div><span>Average cost change</span><strong id="change">—</strong></div>
+<div><span>Coins needed to reach target</span><strong id="targetCoins">—</strong></div></div></div></section>
+<p class="intro calc-description">Calculate your new weighted average crypto purchase price after an additional purchase and the amount needed to reach a target average price. Example inputs are illustrative.</p>
+<section class="info"><h2>How to calculate your average crypto price</h2><p>Multiply the coins already held by their current average cost (including past purchase fees). Deduct the new purchase fee from the additional purchase budget, then divide the remainder by the new coin price to calculate additional coins. Divide the combined cost, including fees, by the combined coin quantity.</p>
+<h2>How much would it cost to reach a target average?</h2><p>For a lower target average, the effective price of the new purchase (including its fee) must be below the target. Required extra coins = current coins × (current average − target average) ÷ (target average − effective new price). Multiply those coins by the effective new price for the total required budget. The budget is rounded up to cents and is calculated from the original holdings, not on top of the planned purchase budget. If your current average is already at or below the target, the required budget is zero.</p>
+<h2>Worked example</h2><p>Suppose you own 2 coins at an average cost of $3,000 each. A hypothetical $1,000 purchase at $2,000 per coin with no fee adds 0.5 coins. Total cost is $7,000 for 2.5 coins, giving a new average of $2,800. To reach a $2,500 average from the original holding at that purchase price would require a $4,000 budget.</p>
+<h2>Limitations</h2><p>This tool uses manually entered spot purchase prices and assumes the stated purchase fee is deducted from the budget. It does not fetch live prices, model sales, spreads, slippage, network fees or taxes, or calculate tax-specific cost basis. Lowering an average price increases the amount invested and does not guarantee a profit or recovery. The output is a hypothetical calculation, not a recommendation to buy.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="crypto-break-even-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Crypto Break-Even Calculator →</strong><p>Estimate the selling price needed to recover costs.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="crypto-profit-calculator">Crypto Profit Calculator →</a><a href="crypto-dca-calculator">Crypto DCA Calculator →</a><a href="crypto-investment-calculator">Crypto Investment Calculator →</a></div></section></div></main>
+<footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>(Object.is(n,-0)?0:n).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const price=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:n>=100?2:n>=1?4:n>=0.0001?8:12});
+const units=n=>n.toLocaleString("en-US",{maximumFractionDigits:12});
+const model=function(v){
+ const ratio=1-v.fee/100, effective=v.newPrice/ratio, original=v.holding*v.average, newCoins=v.spend*ratio/v.newPrice,totalCoins=v.holding+newCoins,cost=original+v.spend,updated=cost/totalCoins;
+ const achieved=v.target>=v.average,possible=v.target>effective;
+ const targetCoins=achieved?0:possible?v.holding*(v.average-v.target)/(v.target-effective):null;
+ const needed=targetCoins===null?null:targetCoins*effective;
+ return {updated:price(updated),needed:needed===null?"Not achievable at this price":!Number.isFinite(needed)?"Out of range":money(Math.ceil(needed*100)/100),newCoins:units(newCoins),totalCoins:units(totalCoins),cost:money(cost),feeCost:money(v.spend*v.fee/100),change:((updated/v.average-1)*100).toLocaleString("en-US",{maximumFractionDigits:2})+"%",targetCoins:targetCoins===null?"Not achievable":units(targetCoins)};
+};
+const fields=["holding","average","newPrice","spend","fee","target"];
+const outputs=["updated","needed","newCoins","totalCoins","cost","feeCost","change","targetCoins"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ if(inputs.some(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow)){el("error").textContent="Enter valid values within the allowed ranges.";outputs.forEach(id=>el(id).textContent="—");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ const result=model(v);
+ el("error").textContent="";
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>
