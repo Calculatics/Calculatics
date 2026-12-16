@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commute Cost Calculator | Calculatics</title><meta name="description" content="Compare annual commuting costs, mileage, travel time and take-home pay changes. Calculate the net salary increase needed to cover a more expensive commute.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/commute-cost-calculator">
+</head><body><header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/finance">Finance calculators →</a></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="finance">← Finance calculators</a><h1>Commute Cost Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="weeks">Working weeks per year<input id="weeks" type="number" inputmode="decimal" value="48" min="0" max="52" step="1"></label>
+<label for="mileCost">Vehicle cost per mile ($)<input id="mileCost" type="number" inputmode="decimal" value="0.35" min="0" max="100" step="0.01"></label>
+<label for="raise">Annual take-home pay change ($)<input id="raise" type="number" inputmode="decimal" value="6000" min="-10000000" max="10000000" step="1"></label>
+<label for="oldMiles">Current round-trip miles<input id="oldMiles" type="number" inputmode="decimal" value="20" min="0" max="10000" step="0.1"></label>
+<label for="oldDays">Current commuting days/week<input id="oldDays" type="number" inputmode="decimal" value="3" min="0" max="7" step="0.1"></label>
+<label for="oldExtra">Current additional daily cost ($)<input id="oldExtra" type="number" inputmode="decimal" value="2" min="0" max="10000" step="0.01"></label>
+<label for="oldTime">Current round-trip time (minutes)<input id="oldTime" type="number" inputmode="decimal" value="45" min="0" max="1440" step="1"></label>
+<label for="newMiles">New round-trip miles<input id="newMiles" type="number" inputmode="decimal" value="40" min="0" max="10000" step="0.1"></label>
+<label for="newDays">New commuting days/week<input id="newDays" type="number" inputmode="decimal" value="5" min="0" max="7" step="0.1"></label>
+<label for="newExtra">New additional daily cost ($)<input id="newExtra" type="number" inputmode="decimal" value="4" min="0" max="10000" step="0.01"></label>
+<label for="newTime">New round-trip time (minutes)<input id="newTime" type="number" inputmode="decimal" value="75" min="0" max="1440" step="1"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results finance-results outlined-results" aria-live="polite"><div class="main-result"><span>Annual take-home change after commuting</span><strong id="net">—</strong></div><div class="result-grid"><div><span>Current annual commute cost</span><strong id="oldCost">—</strong></div>
+<div><span>New annual commute cost</span><strong id="newCost">—</strong></div>
+<div><span>Additional annual commute cost</span><strong id="extra">—</strong></div>
+<div><span>Monthly net take-home change</span><strong id="monthly">—</strong></div>
+<div><span>Break-even annual take-home change</span><strong id="required">—</strong></div>
+<div><span>Current annual commuting time</span><strong id="oldHours">—</strong></div>
+<div><span>New annual commuting time</span><strong id="newHours">—</strong></div>
+<div><span>Additional annual commuting time</span><strong id="time">—</strong></div>
+<div><span>Additional annual driving distance</span><strong id="miles">—</strong></div></div></div></section>
+<p class="intro calc-description">Compare two commutes or estimate the cost of your current journey. See how travel expenses and time affect the value of a change in take-home pay. Example inputs are illustrative.</p>
+<section class="info"><h2>How to calculate commuting costs</h2><p>For each commute, annual travel days equal commuting days per week multiplied by working weeks per year. Multiply round-trip driving miles by annual travel days and cost per mile, then add daily fares, tolls, parking or other costs multiplied by travel days. The net annual take-home change equals the take-home pay change minus the difference in annual commuting costs.</p>
+<h2>Calculate the pay rise needed to cover a commute</h2><p>The break-even annual take-home change is the increase in commuting expense. A negative break-even amount means lower commute costs could offset a reduction in take-home pay. Monthly figures are annual totals divided by 12. Enter the change in pay after tax and other deductions, not a gross salary change; this avoids assumptions about tax rates.</p>
+<h2>Worked example</h2><p>At $0.35 per mile and 48 working weeks, a 20-mile round trip three times a week with $2 in extra daily costs costs $1,296 per year. A 40-mile round trip five times a week with $4 in extra daily costs costs $4,320. A $6,000 annual take-home pay rise leaves $2,976 after the additional $3,024 commuting cost.</p>
+<h2>What to include</h2><p>Use round-trip vehicle miles and your estimated marginal cost per mile, such as fuel and wear. For public transport, enter zero driving miles and put fares in daily costs. Enter zero commuting days for remote work. Avoid counting the same costs twice. Use comparable net pay figures and working weeks; this assumes constant travel patterns and shared cost per mile. Time is shown separately rather than assigned an arbitrary financial value.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="budget-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Budget Calculator →</strong><p>Compare monthly income, spending and remaining money.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="car-affordability-calculator">Car Affordability Calculator →</a><a href="ev-charging-cost-calculator">EV Charging Cost Calculator →</a><a href="savings-calculator">Savings Calculator →</a></div></section>
+</div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>(Math.abs(n)<0.005?0:n).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const model=function(v){const a=v.oldDays*v.weeks,b=v.newDays*v.weeks,oldMiles=a*v.oldMiles,newMiles=b*v.newMiles,oldCost=oldMiles*v.mileCost+a*v.oldExtra,newCost=newMiles*v.mileCost+b*v.newExtra,diff=newCost-oldCost,oldHours=a*v.oldTime/60,newHours=b*v.newTime/60,net=v.raise-diff;return {net:money(net),oldCost:money(oldCost),newCost:money(newCost),extra:money(diff),monthly:money(net/12),required:money(diff),oldHours:fmt(oldHours)+" hours",newHours:fmt(newHours)+" hours",time:fmt(newHours-oldHours)+" hours",miles:fmt(newMiles-oldMiles)+" miles"};};
+const fields=["weeks","mileCost","raise","oldMiles","oldDays","oldExtra","oldTime","newMiles","newDays","newExtra","newTime"];
+const outputs=["net","oldCost","newCost","extra","monthly","required","oldHours","newHours","time","miles"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){el("error").textContent="Enter valid values within the allowed ranges.";outputs.forEach(id=>el(id).textContent="—");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ 
+ el("error").textContent="";
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>
