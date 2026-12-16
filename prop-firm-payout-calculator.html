@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop Firm Payout Calculator | Calculatics</title><meta name="description" content="Estimate your net prop firm payout, cumulative profit or loss after fees, and the gross eligible profit needed to break even.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/prop-firm-payout-calculator">
+</head><body><header class="site-header"><div class="container nav"><a class="brand" href="./">Calculatics.com</a><a class="back" href="./">← All calculators</a></div></header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/trading">Trading calculators →</a></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="trading">← Trading calculators</a><h1>Prop Firm Payout Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="fees">Total challenge, reset &amp; other fees paid ($)<input id="fees" type="number" inputmode="decimal" value="500" min="0" max="1000000000" step="0.01"></label>
+<label for="previous">Previous net payouts &amp; refunds received ($)<input id="previous" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="0.01"></label>
+<label for="profit">Gross profit eligible for this payout ($)<input id="profit" type="number" inputmode="decimal" value="1000" min="0" max="1000000000" step="0.01"></label>
+<label for="split">Your profit split (%)<input id="split" type="number" inputmode="decimal" value="80" min="0" max="100" step="0.01"></label>
+<label for="refund">Fee refund confirmed for this payout ($)<input id="refund" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="0.01"></label>
+<label for="charge">Fixed payout deduction ($)<input id="charge" type="number" inputmode="decimal" value="20" min="0" max="1000000000" step="0.01"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results trading-results outlined-results" aria-live="polite"><div class="main-result"><span>Net profit / loss after payout</span><strong id="overall">—</strong></div><div class="result-grid">
+<div><span>Estimated net payout</span><strong id="net">—</strong></div>
+<div><span>Your share before deductions</span><strong id="share">—</strong></div>
+<div><span>Cumulative net receipts</span><strong id="received">—</strong></div>
+<div><span>Remaining fees to recover</span><strong id="remaining">—</strong></div>
+<div><span>Gross eligible profit needed to break even</span><strong id="breakEven">—</strong></div>
+<div><span>Fee recovery status</span><strong id="status">—</strong></div></div></div></section>
+<p class="intro calc-description">Estimate your net prop firm payout, cumulative profit or loss after fees, and the gross eligible profit needed to break even. Example inputs are illustrative.</p>
+<section class="info"><h2>How to calculate your prop firm payout</h2><p>Multiply the gross eligible profit by your share of the profit split, add any confirmed fee refund and subtract the fixed payout deduction. This model floors the payout at zero; enter any separately payable charges as costs instead.</p>
+<h2>When have you broken even?</h2><p>Add previous net payouts and refunds to the estimated new net payout. Subtract all challenge, reset, activation and other fees paid. The gross profit needed in this payout is the remaining unrecovered cost plus the payout deduction minus the confirmed refund, divided by your profit split as a decimal. If fees were already recovered, the required gross profit is zero. The result is rounded up to cents.</p>
+<h2>Worked example</h2><p>After paying $500 in total fees, a $1,000 eligible profit at an 80% split with a $20 payout deduction and no refund would produce a $780 net payout. With no prior payouts, net profit after fees is $280. The gross profit needed to recover the fees is $650.</p>
+<h2>Limitations</h2><p>Enter profit already eligible for withdrawal, not unrealised gains or an account balance. Only enter confirmed refunds and do not count the same refund twice. This calculator does not determine eligibility, payout timing, trading objectives, drawdown rules, minimum payout thresholds, taxes or currency conversion. Fees and terms vary by firm and may change. No payout or refund is guaranteed.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="trading-profit-loss-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Trading Profit &amp; Loss Calculator →</strong><p>Estimate trading profit and transaction fees.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="risk-percentage-calculator">Risk Percentage Calculator →</a><a href="position-size-calculator">Position Size Calculator →</a><a href="risk-reward-calculator">Risk/Reward Calculator →</a></div></section></div></main>
+<footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>(Object.is(n,-0)?0:n).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const price=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:12});
+const units=n=>n.toLocaleString("en-US",{maximumFractionDigits:12});
+const model=function(v){
+ const share=v.profit*v.split/100,net=Math.max(0,share+v.refund-v.charge),received=v.previous+net,overall=received-v.fees,remaining=Math.max(0,-overall);
+ const missing=Math.max(0,v.fees-v.previous),threshold=missing+v.charge-v.refund;
+ const breakeven=missing===0||threshold<=0?0:v.split>0?threshold/(v.split/100):null;
+ return {overall:money(overall),net:money(net),share:money(share),received:money(received),remaining:money(remaining),breakEven:breakeven===null?"Not achievable at 0% split":money(Math.ceil(breakeven*100)/100),status:remaining>0.0000001?"Not yet recovered":"Recovered"};
+};
+const fields=["fees","previous","profit","split","refund","charge"];
+const outputs=["overall","net","share","received","remaining","breakEven","status"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ if(inputs.some(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow)){el("error").textContent="Enter valid values within the allowed ranges.";outputs.forEach(id=>el(id).textContent="—");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ const result=model(v);
+ el("error").textContent="";
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>
