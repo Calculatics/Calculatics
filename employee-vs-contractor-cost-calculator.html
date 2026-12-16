@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee vs Contractor Cost Calculator | Calculatics</title><meta name="description" content="Compare employee and independent contractor costs for the same productive hours, including salary, employer overhead, benefits and contractor rates.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/employee-vs-contractor-cost-calculator">
+</head><body><header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/business">Business calculators →</a></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="business">← Business calculators</a><h1>Employee vs Contractor Cost Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="salary">Employee annual salary ($)<input id="salary" type="number" inputmode="decimal" value="60000" min="0" max="100000000" step="1"></label>
+<label for="burden">Employer payroll costs (% of salary)<input id="burden" type="number" inputmode="decimal" value="12" min="0" max="500" step="0.1"></label>
+<label for="benefits">Annual benefits &amp; overhead ($)<input id="benefits" type="number" inputmode="decimal" value="8000" min="0" max="100000000" step="1"></label>
+<label for="hours">Employee paid hours per week<input id="hours" type="number" inputmode="decimal" value="40" min="0.01" max="168" step="0.1"></label>
+<label for="weeks">Paid weeks per year<input id="weeks" type="number" inputmode="decimal" value="52" min="0.01" max="52" step="0.1"></label>
+<label for="nonproductive">Paid non-productive hours per year<input id="nonproductive" type="number" inputmode="decimal" value="240" min="0" max="8736" step="1"></label>
+<label for="rate">Contractor hourly rate ($)<input id="rate" type="number" inputmode="decimal" value="45" min="0" max="1000000" step="0.01"></label>
+<label for="util">Contractor billable time productive (%)<input id="util" type="number" inputmode="decimal" value="100" min="1" max="100" step="0.1"></label>
+<label for="extra">Other annual contractor costs ($)<input id="extra" type="number" inputmode="decimal" value="0" min="0" max="100000000" step="1"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results business-results outlined-results" aria-live="polite"><div class="main-result"><span>Annual cost difference</span><strong id="difference">—</strong></div><div class="result-grid"><div><span>Lower estimated cost</span><strong id="cheaper">—</strong></div>
+<div><span>Total annual employee cost</span><strong id="employee">—</strong></div>
+<div><span>Annual contractor cost (same workload)</span><strong id="contractor">—</strong></div>
+<div><span>Annual productive hours required</span><strong id="productive">—</strong></div>
+<div><span>Contractor billable hours required</span><strong id="billable">—</strong></div>
+<div><span>Employee cost per productive hour</span><strong id="employeeHour">—</strong></div>
+<div><span>Contractor cost per productive hour</span><strong id="contractorHour">—</strong></div>
+<div><span>Break-even contractor hourly rate</span><strong id="breakEven">—</strong></div></div></div></section>
+<p class="intro calc-description">Compare the total cost of an employee and a contractor for an equivalent number of productive hours. Example inputs are illustrative.</p>
+<section class="info"><h2>How employee and contractor costs are compared</h2><p>Employee annual cost equals salary plus employer payroll costs and additional benefits and overhead. Productive hours equal paid hours per week multiplied by paid weeks per year, less paid non-productive hours such as leave, training or downtime. Contractor billable hours equal that productive workload divided by the contractor's productive share of billable time.</p>
+<h2>Cost per productive hour and break-even</h2><p>Divide each annual cost by the same employee productive hours to compare equivalent output. The contractor's break-even hourly rate equals employee annual cost minus other annual contractor costs, divided by required contractor billable hours. When other contractor costs exceed the entire employee cost, there is no non-negative break-even hourly rate.</p>
+<h2>Worked example</h2><p>A $60,000 salary, 12% employer payroll costs and $8,000 of extra annual benefits and overhead total $75,200. A 40-hour paid week for 52 weeks less 240 non-productive paid hours gives 1,840 productive hours. A contractor charging $45 an hour with all billable hours productive costs $82,800 for that workload. The estimated difference is $7,600 and the break-even contractor rate is about $40.87 per hour.</p>
+<h2>Important limitations</h2><p>Enter your own employer costs; no country-specific payroll or employment tax rates are built in. Include only additional costs and avoid double counting paid leave already included in salary. The model compares hours, not differences in output quality, speed, availability, continuity, or hiring and termination risks. Do not use cost alone to decide worker classification; actual working arrangements and applicable law matter.</p>
+<h2>Further reading</h2><p><a href="https://www.irs.gov/taxtopics/tc762">IRS: Independent contractor vs employee (US)</a>.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="profit-margin-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Profit Margin Calculator →</strong><p>See how staffing costs affect business profitability.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="break-even-calculator">Break-Even Calculator →</a><a href="ai-roi-calculator">AI ROI Calculator →</a><a href="budget-calculator">Budget Calculator →</a></div></section>
+</div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>(Math.abs(n)<0.005?0:n).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const model=function(v){const productive=v.hours*v.weeks-v.nonproductive,billable=productive/(v.util/100),employee=v.salary*(1+v.burden/100)+v.benefits,contractor=billable*v.rate+v.extra,difference=contractor-employee,cheaper=Math.abs(difference)<.005?"Equal cost":difference>0?"Employee":"Contractor",breakEven=(employee-v.extra)/billable;return {difference:money(Math.abs(difference)),cheaper,employee:money(employee),contractor:money(contractor),productive:fmt(productive)+" hours",billable:fmt(billable)+" hours",employeeHour:money(employee/productive),contractorHour:money(contractor/productive),breakEven:breakEven<0?"No non-negative rate":money(breakEven)};};
+const fields=["salary","burden","benefits","hours","weeks","nonproductive","rate","util","extra"];
+const outputs=["difference","cheaper","employee","contractor","productive","billable","employeeHour","contractorHour","breakEven"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){el("error").textContent="Enter valid values within the allowed ranges.";outputs.forEach(id=>el(id).textContent="—");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ if(v.nonproductive>=v.hours*v.weeks){el("error").textContent="Paid non-productive hours must be lower than total paid hours.";outputs.forEach(id=>el(id).textContent="—");return;}
+ el("error").textContent="";
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>
