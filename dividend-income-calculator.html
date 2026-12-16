@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividend Income Calculator | Calculatics</title><meta name="description" content="Estimate annual and monthly dividend income and the portfolio value needed to reach a target monthly dividend income using your assumed yield and tax rate.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/dividend-income-calculator">
+</head><body><header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Calculatics.com</a>
+      <a class="back" href="./">← All calculators</a>
+    </div>
+  </header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/investing">Investing calculators →</a></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="investing">← Investing calculators</a><h1>Dividend Income Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="portfolio">Current portfolio value ($)<input id="portfolio" type="number" inputmode="decimal" value="100000" min="0" max="1000000000000" step="1"></label>
+<label for="yield">Assumed annual dividend yield (%)<input id="yield" type="number" inputmode="decimal" value="4" min="0" max="100" step="0.01"></label>
+<label for="tax">Estimated effective dividend tax (%)<input id="tax" type="number" inputmode="decimal" value="0" min="0" max="100" step="0.01"></label>
+<label for="target">Target net monthly dividend income ($)<input id="target" type="number" inputmode="decimal" value="2000" min="0" max="100000000" step="1"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results investing-results outlined-results" aria-live="polite"><div class="main-result"><span>Portfolio value needed for target</span><strong id="required">—</strong></div><div class="result-grid"><div><span>Estimated net annual dividend income</span><strong id="annual">—</strong></div>
+<div><span>Estimated net monthly dividend income</span><strong id="monthly">—</strong></div>
+<div><span>Estimated gross annual dividends</span><strong id="gross">—</strong></div>
+<div><span>Estimated gross monthly dividends</span><strong id="grossMonthly">—</strong></div>
+<div><span>Assumed net dividend yield</span><strong id="netYield">—</strong></div>
+<div><span>Additional portfolio value needed</span><strong id="gap">—</strong></div>
+<div><span>Monthly income shortfall</span><strong id="incomeGap">—</strong></div>
+<div><span>Target net annual dividend income</span><strong id="targetYear">—</strong></div></div></div></section>
+<p class="intro calc-description">Estimate dividend income from an existing portfolio and calculate the capital required to reach a target monthly income at an assumed dividend yield. Example inputs are illustrative.</p>
+<section class="info"><h2>How dividend income is calculated</h2><p>Multiply portfolio value by the assumed annual dividend yield to estimate gross annual dividend income. Apply your estimated effective dividend tax percentage to obtain net annual income. Monthly income is the annual amount divided by 12; it is an average, not a payment schedule.</p>
+<h2>What portfolio value is needed for dividend income?</h2><p>Multiply the target monthly net income by 12, then divide by the assumed net dividend yield as a decimal. Subtract your current portfolio value to estimate additional capital needed. If the target is positive and the net yield is zero, no finite portfolio value can generate the target income at that yield.</p>
+<h2>Worked example</h2><p>At an assumed 4% dividend yield with no dividend tax, a $100,000 portfolio would generate $4,000 gross and net annual dividends, averaging $333.33 per month. Reaching $2,000 per month would require $600,000 at the same assumed yield, leaving $500,000 in additional capital needed. These are hypothetical inputs, not a recommended yield or expected return.</p>
+<h2>Limitations</h2><p>Dividends and share prices can change; payouts can be reduced or stopped. A high yield is not a guarantee of income or safety. This calculation assumes constant portfolio value and yield, excludes price changes, fees, inflation, reinvestment and growth, and does not account for irregular payment schedules. Enter an effective total dividend tax rate that reflects your circumstances; zero means no assumed tax. This is not a tax calculation or investment recommendation.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="investment-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Investment Calculator →</strong><p>Explore portfolio growth under different return and contribution assumptions.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="retirement-calculator">Retirement Calculator →</a><a href="compound-interest-calculator">Compound Interest Calculator →</a><a href="investment-return-calculator">Investment Return Calculator →</a></div></section>
+</div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const money=n=>(Math.abs(n)<0.005?0:n).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const model=function(v){const grossYield=v.yield/100,netYield=grossYield*(1-v.tax/100),gross=v.portfolio*grossYield,annual=v.portfolio*netYield,monthly=annual/12,goal=v.target*12,required=goal===0?0:netYield>0?goal/netYield:null;return {required:required===null?"Not achievable at 0% net yield":money(required),annual:money(annual),monthly:money(monthly),gross:money(gross),grossMonthly:money(gross/12),netYield:(netYield*100).toLocaleString("en-US",{maximumFractionDigits:6})+"%",gap:required===null?"Not achievable":money(Math.max(0,required-v.portfolio)),incomeGap:money(Math.max(0,v.target-monthly)),targetYear:money(goal)};};
+const fields=["portfolio","yield","tax","target"];
+const outputs=["required","annual","monthly","gross","grossMonthly","netYield","gap","incomeGap","targetYear"];
+const el=id=>document.getElementById(id);
+function calculate(){
+ const inputs=fields.map(el);
+ const invalid=inputs.find(e=>!Number.isFinite(e.valueAsNumber)||e.validity.rangeUnderflow||e.validity.rangeOverflow);
+ if(invalid){el("error").textContent="Enter valid values within the allowed ranges.";outputs.forEach(id=>el(id).textContent="—");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));
+ 
+ el("error").textContent="";
+ const result=model(v);
+ outputs.forEach(id=>el(id).textContent=result[id]);
+}
+fields.forEach(id=>el(id).addEventListener("input",calculate));calculate();
+</script></body></html>
