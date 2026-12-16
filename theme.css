@@ -1,0 +1,107 @@
+/* Theme controls are present on every page; only visible navigation receives focus. */
+.theme-toggle{display:inline-flex;flex:0 0 38px;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer;padding:8px;line-height:1}
+.theme-toggle svg{width:20px;height:20px;flex-shrink:0}
+.theme-toggle .theme-sun{display:none}
+.theme-toggle:hover{border-color:var(--muted)}
+.theme-toggle:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+:root[data-theme="dark"] .theme-toggle .theme-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .theme-moon{display:none}
+.site-header .nav{gap:12px}
+.site-header .nav .back{margin-left:auto}
+.site-header .nav:has(#category-navigation) .theme-toggle{margin-left:0}
+@media (min-width:960px) and (max-width:1059px){
+  .site-header .nav:has(#category-navigation){position:relative}
+  #category-navigation{display:none}
+  .site-header .nav:has(#category-navigation) .menu{display:block;min-width:44px;min-height:44px;cursor:pointer}
+  #category-navigation.is-open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 8px 24px rgba(16,24,40,.12);max-height:calc(100vh - 64px);overflow-y:auto}
+  #category-navigation.is-open a{display:block;padding:12px 16px;font-size:16px}
+  #category-navigation.is-open a+a{border-top:1px solid var(--line)}
+}
+@media(max-width:1059px){.site-header .nav:has(#category-navigation) .menu{margin-left:auto}}
+@media(min-width:1060px){.site-header .nav:has(#category-navigation){gap:10px}.site-header .nav #category-navigation{gap:clamp(8px,1vw,16px)}}
+@media(max-width:600px){
+ .site-header .nav{gap:8px}
+ .site-header .brand{font-size:clamp(19px,5.5vw,27px)}
+ .site-header .back{font-size:13px;text-align:right;line-height:1.2}
+ .calculator-mobile-nav{gap:6px;padding:0 12px}
+ .calculator-mobile-nav a{font-size:13px;line-height:1.25}
+ .calculator-mobile-nav a:nth-of-type(2){margin-left:auto;text-align:right}
+ .calculator-mobile-nav .theme-toggle{flex-basis:38px;width:38px;height:38px;min-height:38px;margin-left:2px}
+}
+/* Night palette: category colours stay recognizable on darker surfaces. */
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --text:#eef2f7;--muted:#b9c6d7;--line:#3a4659;--bg:#101722;--surface:#1a2433;--accent:#6478a8;
+ --input-panel:#202c3c;--input-bg:#131d2b;--input-line:#64748b;--link:#9ec5ff;--danger:#ffaaaa;
+ --table-line:#3a4659;--table-line-strong:#52627a;
+}
+:root[data-theme="dark"] .site-header{background:rgba(20,29,43,.96)}
+:root[data-theme="dark"] :is(.desktop-nav a,.back,.backlink,.calculator-mobile-nav a,.category-calculators,.category-calculators span,.category-view){color:var(--muted)}
+:root[data-theme="dark"] .calculator-mobile-nav{background:var(--surface)}
+:root[data-theme="dark"] :is(footer a,.info a,.calc-page a:not([class])){color:var(--link)}
+:root[data-theme="dark"] :is(.category-card,.search-result-link,.finance-hub-card,.property-hub-card,.cars-hub-card,.business-hub-card,.investing-hub-card,.crypto-hub-card,.trading-hub-card){background:var(--surface);border-color:var(--line);color:var(--text);box-shadow:none}
+:root[data-theme="dark"] :is(.category-card,.search-result-link):hover{border-color:var(--input-line);box-shadow:none}
+:root[data-theme="dark"] :is(.finance-hub-card,.property-hub-card,.cars-hub-card,.business-hub-card,.investing-hub-card,.crypto-hub-card,.trading-hub-card) h2{color:var(--text)}
+:root[data-theme="dark"] :is(.finance-hub-card,.property-hub-card,.cars-hub-card,.business-hub-card,.investing-hub-card,.crypto-hub-card,.trading-hub-card) p{color:var(--muted)}
+:root[data-theme="dark"] .hero .search{background:var(--input-bg);border-color:var(--input-line);color:var(--text);box-shadow:none}
+:root[data-theme="dark"] .hero .search input{background:transparent;color:var(--text)}
+:root[data-theme="dark"] .hero .search input::placeholder{color:var(--muted)}
+:root[data-theme="dark"] .hero .search:focus-within{border-color:var(--link);box-shadow:none}
+:root[data-theme="dark"] .hero .search .search-submit{background:#344963;color:var(--text)}
+:root[data-theme="dark"] .hero .search .search-submit:hover{background:#415c7a}
+:root[data-theme="dark"] .hero-benefits span{color:#65d99a}
+:root[data-theme="dark"] :is(.form,.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form){background:var(--input-panel)!important;border-color:var(--line)}
+:root[data-theme="dark"] :is(input,select,textarea){color:var(--text);background:var(--input-bg);border-color:var(--input-line)}
+:root[data-theme="dark"] .calc-page :is(.form,.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) :is(input,select,textarea){background:var(--input-bg);color:var(--text);border-color:var(--input-line)}
+:root[data-theme="dark"] :is(.form,.position-form,.rr-form,.pnl-form,.risk-form,.lev-form,.pip-form) :is(small,.hint,.help){color:var(--muted)}
+:root[data-theme="dark"] :is(input,select,textarea)::placeholder{color:var(--muted)}
+:root[data-theme="dark"] :is(input,select,textarea):focus{outline-color:var(--link)}
+:root[data-theme="dark"] .calc-page .outlined-results{background:var(--surface);color:var(--text)}
+:root[data-theme="dark"] .calc-page .outlined-results :is(.main-result,.property-tax-main-result,.interest-saved-result){background:var(--surface);color:var(--result-text,var(--text))}
+:root[data-theme="dark"] .calc-page .outlined-results :is(.main-result,.property-tax-main-result,.interest-saved-result,.result-grid,.property-tax-result-grid,.mortgage-result-item) span{color:var(--muted)}
+:root[data-theme="dark"] .calc-page .outlined-results :is(.result-grid,.property-tax-result-grid,.mortgage-result-item) strong{color:var(--text)}
+:root[data-theme="dark"] :is(.energy-input-error,.position-warning,.risk-warning,.rr-warning,.pnl-warning,.lev-warning,.pip-warning){color:var(--danger)}
+:root[data-theme="dark"] .calc-journey{background:var(--input-panel);border-color:var(--line)}
+:root[data-theme="dark"] :is(.calc-journey-primary,.calc-journey-list a){background:var(--surface);border-color:var(--line);color:var(--link)}
+:root[data-theme="dark"] :is(.calc-journey-primary,.calc-journey-list a):hover{background:#253955;border-color:var(--link)}
+:root[data-theme="dark"] :is(.calc-journey h2,.calc-journey h3){color:var(--text)}
+:root[data-theme="dark"] :is(.calc-journey-primary p,.calc-journey-eyebrow){color:var(--muted)}
+:root[data-theme="dark"] .calc-journey-primary strong{color:var(--link)}
+:root[data-theme="dark"] .contact-form button[type=submit]{background:#344963;color:var(--text)}
+:root[data-theme="dark"] .theme-toggle:focus-visible{outline-color:var(--link)}
+:root[data-theme="dark"] .calc-page .finance-results{--result-accent:#65d99a;--result-text:#65d99a}
+:root[data-theme="dark"] .category-finance .category-icon{color:#65d99a;background:#183a2b}
+:root[data-theme="dark"] .finance-hub-card span{color:#65d99a}
+:root[data-theme="dark"] .finance-hub-card:is(:hover,:focus-visible){border-color:#65d99a;box-shadow:none}
+:root[data-theme="dark"] .calc-page .property-results{--result-accent:#81b4ff;--result-text:#81b4ff}
+:root[data-theme="dark"] .category-property .category-icon{color:#81b4ff;background:#1d3553}
+:root[data-theme="dark"] .property-hub-card span{color:#81b4ff}
+:root[data-theme="dark"] .property-hub-card:is(:hover,:focus-visible){border-color:#81b4ff;box-shadow:none}
+:root[data-theme="dark"] .calc-page .cars-results{--result-accent:#fda4a4;--result-text:#fda4a4}
+:root[data-theme="dark"] .category-cars .category-icon{color:#fda4a4;background:#482832}
+:root[data-theme="dark"] .cars-hub-card span{color:#fda4a4}
+:root[data-theme="dark"] .cars-hub-card:is(:hover,:focus-visible){border-color:#fda4a4;box-shadow:none}
+:root[data-theme="dark"] .calc-page .energy-results{--result-accent:#facc4e;--result-text:#facc4e}
+:root[data-theme="dark"] .category-energy .category-icon{color:#facc4e;background:#443719}
+:root[data-theme="dark"] .energy-hub-grid .cars-hub-card span{color:#facc4e}
+:root[data-theme="dark"] .energy-hub-grid .cars-hub-card:is(:hover,:focus-visible){border-color:#facc4e;box-shadow:none}
+:root[data-theme="dark"] .calc-page .business-results{--result-accent:#c4a6ff;--result-text:#c4a6ff}
+:root[data-theme="dark"] .category-business .category-icon{color:#c4a6ff;background:#382b54}
+:root[data-theme="dark"] .business-hub-card span{color:#c4a6ff}
+:root[data-theme="dark"] .business-hub-card:is(:hover,:focus-visible){border-color:#c4a6ff;box-shadow:none}
+:root[data-theme="dark"] .calc-page .ai-results{--result-accent:#f5a0cf;--result-text:#f5a0cf}
+:root[data-theme="dark"] .category-ai .category-icon{color:#f5a0cf;background:#462740}
+:root[data-theme="dark"] .ai-hub-grid .cars-hub-card span{color:#f5a0cf}
+:root[data-theme="dark"] .ai-hub-grid .cars-hub-card:is(:hover,:focus-visible){border-color:#f5a0cf;box-shadow:none}
+:root[data-theme="dark"] .calc-page .investing-results{--result-accent:#61d9c5;--result-text:#61d9c5}
+:root[data-theme="dark"] .category-investing .category-icon{color:#61d9c5;background:#193d3b}
+:root[data-theme="dark"] .investing-hub-card span{color:#61d9c5}
+:root[data-theme="dark"] .investing-hub-card:is(:hover,:focus-visible){border-color:#61d9c5;box-shadow:none}
+:root[data-theme="dark"] .calc-page .crypto-results{--result-accent:#ffab70;--result-text:#ffab70}
+:root[data-theme="dark"] .category-crypto .category-icon{color:#ffab70;background:#472e21}
+:root[data-theme="dark"] .crypto-hub-card span{color:#ffab70}
+:root[data-theme="dark"] .crypto-hub-card:is(:hover,:focus-visible){border-color:#ffab70;box-shadow:none}
+:root[data-theme="dark"] .calc-page .trading-results{--result-accent:#a5b4fc;--result-text:#a5b4fc}
+:root[data-theme="dark"] .category-trading .category-icon{color:#a5b4fc;background:#2d3359}
+:root[data-theme="dark"] .trading-hub-card span{color:#a5b4fc}
+:root[data-theme="dark"] .trading-hub-card:is(:hover,:focus-visible){border-color:#a5b4fc;box-shadow:none}
