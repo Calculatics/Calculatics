@@ -10,7 +10,8 @@
     const dark=preference==="dark"||(preference===null&&system.matches);
     root.dataset.theme=dark?"dark":"light";
     document.querySelectorAll(".theme-toggle").forEach(button=>{
-      button.setAttribute("aria-pressed",String(dark));
+      button.removeAttribute("aria-pressed");
+      button.setAttribute("aria-label",dark?"Light Mode":"Dark Mode");
       button.title=dark?"Switch to light mode":"Switch to dark mode";
     });
   }

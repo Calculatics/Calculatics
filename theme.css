@@ -1,6 +1,8 @@
 /* Theme controls are present on every page; only visible navigation receives focus. */
-.theme-toggle{display:inline-flex;flex:0 0 38px;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer;padding:8px;line-height:1}
-.theme-toggle svg{width:20px;height:20px;flex-shrink:0}
+.theme-toggle{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:7px;width:120px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer;padding:8px 10px;line-height:1;font-family:inherit;font-size:13px;font-weight:600;white-space:nowrap}
+.theme-toggle svg{width:18px;height:18px;flex-shrink:0}
+.theme-toggle::after{content:'Dark Mode'}
+:root[data-theme="dark"] .theme-toggle::after{content:'Light Mode'}
 .theme-toggle .theme-sun{display:none}
 .theme-toggle:hover{border-color:var(--muted)}
 .theme-toggle:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
@@ -26,7 +28,16 @@
  .calculator-mobile-nav{gap:6px;padding:0 12px}
  .calculator-mobile-nav a{font-size:13px;line-height:1.25}
  .calculator-mobile-nav a:nth-of-type(2){margin-left:auto;text-align:right}
- .calculator-mobile-nav .theme-toggle{flex-basis:38px;width:38px;height:38px;min-height:38px;margin-left:2px}
+  .theme-toggle{width:auto;min-width:94px;min-height:38px;gap:4px;font-size:11px;padding:6px}
+ .theme-toggle svg{width:15px;height:15px}
+ .calculator-mobile-nav .theme-toggle{flex:0 0 auto;margin-left:2px}
+ .calculator-mobile-nav a{min-width:0;overflow-wrap:normal}
+}
+@media(max-width:360px){
+ .site-header .nav{gap:6px}
+ .site-header .brand{font-size:18px}
+ .calculator-mobile-nav{padding:0 8px;gap:4px}
+ .calculator-mobile-nav a{font-size:12px}
 }
 /* Night palette: category colours stay recognizable on darker surfaces. */
 :root[data-theme="dark"]{
