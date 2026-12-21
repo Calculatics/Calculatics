@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/theme.js?v=20261216"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forex Position Size Calculator | Calculatics</title><meta name="description" content="Calculate forex lot size using your currency pair, account balance, risk percentage, stop loss in pips and account currency.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/forex-position-size-calculator">
+<link rel="stylesheet" href="/theme.css?v=20261216">
+</head><body><header class="site-header"><div class="container nav"><a class="brand" href="./">Calculatics.com</a><a class="back" href="./">← All calculators</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div></header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/trading">Trading calculators →</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="trading">← Trading calculators</a><h1>Forex Position Size Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="pair">Currency pair<select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>USD/CAD</option><option>AUD/USD</option><option>NZD/USD</option><option>EUR/GBP</option><option>EUR/JPY</option><option>GBP/JPY</option><option>AUD/JPY</option><option>CAD/JPY</option><option>CHF/JPY</option><option>NZD/JPY</option><option>EUR/AUD</option><option>EUR/CAD</option><option>EUR/CHF</option><option>EUR/NZD</option><option>GBP/AUD</option><option>GBP/CAD</option><option>GBP/CHF</option><option>GBP/NZD</option><option>AUD/CAD</option><option>AUD/CHF</option><option>AUD/NZD</option><option>NZD/CAD</option><option>NZD/CHF</option><option>CAD/CHF</option><option>USD/MXN</option><option>USD/ZAR</option><option>USD/SGD</option><option>USD/HKD</option><option>USD/NOK</option><option>USD/SEK</option></select></label>
+<label for="currency">Account currency<select id="currency"><option value="USD">USD — US Dollar</option><option value="GBP">GBP — British Pound</option><option value="EUR">EUR — Euro</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="CHF">CHF — Swiss Franc</option><option value="JPY">JPY — Japanese Yen</option><option value="NZD">NZD — New Zealand Dollar</option><option value="SGD">SGD — Singapore Dollar</option><option value="HKD">HKD — Hong Kong Dollar</option><option value="MXN">MXN — Mexican Peso</option><option value="ZAR">ZAR — South African Rand</option><option value="NOK">NOK — Norwegian Krone</option><option value="SEK">SEK — Swedish Krona</option></select></label>
+<label for="rate" id="rateLabel" style="display:none"><span id="rateText">Account currency per 1 USD</span><input id="rate" type="number" inputmode="decimal" value="1" min="0.00000001" max="1000000000" step="any"></label>
+<label for="balance">Account balance<input id="balance" type="number" inputmode="decimal" value="10000" min="0.01" max="1000000000" step="any"></label>
+<label for="risk">Risk per trade (%)<input id="risk" type="number" inputmode="decimal" value="1" min="0" max="100" step="any"></label>
+<label for="stop">Stop-loss distance (pips)<input id="stop" type="number" inputmode="decimal" value="25" min="1e-8" max="1000000000" step="any"></label>
+<label for="slippage">Extra spread / slippage allowance (pips)<input id="slippage" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="contract">Contract size (base currency units per lot)<input id="contract" type="number" inputmode="decimal" value="100000" min="1e-8" max="1000000000" step="any"></label>
+<label for="minLot">Minimum lot size<input id="minLot" type="number" inputmode="decimal" value="0.01" min="1e-8" max="1000000" step="any"></label>
+<label for="lotStep">Lot increment<input id="lotStep" type="number" inputmode="decimal" value="0.01" min="1e-8" max="1000000" step="any"></label>
+<label for="cost">Extra round-trip fees per lot (account currency)<input id="cost" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results trading-results outlined-results" aria-live="polite"><div class="main-result"><span>Maximum lot size within risk budget</span><strong id="lot">—</strong></div><div class="result-grid"><div><span>Risk budget</span><strong id="budget">—</strong></div>
+<div><span>Pip value per lot</span><strong id="pipValue">—</strong></div>
+<div><span>Estimated risk per lot</span><strong id="perLot">—</strong></div>
+<div><span>Position size (base currency units)</span><strong id="units">—</strong></div>
+<div><span>Estimated total risk</span><strong id="total">—</strong></div>
+<div><span>Account risk at this size</span><strong id="pct">—</strong></div>
+<div><span>Unused risk budget</span><strong id="remaining">—</strong></div></div></div></section>
+<p class="intro calc-description">Calculate forex position size in lots and currency units from your account balance, chosen risk and stop-loss distance in pips. Select a forex pair and account currency, and enter your broker's contract size and lot increment.</p>
+<section class="info"><h2>How to calculate forex position size</h2><p>Multiply your account balance by your chosen risk percentage divided by 100 to find the risk budget. The pip value per lot is the contract size multiplied by the pip size and the exchange rate from quote currency to account currency. Multiply this pip value by your stop distance and any additional pip allowance, then add estimated round-trip fees per lot. Divide the risk budget by this estimated risk per lot and round down to the broker's allowed volume grid. If the minimum lot exceeds the risk budget, the calculator returns zero.</p>
+<h2>Worked example</h2><p>A USD account with $10,000 and a 1% risk budget has $100 available for the example trade. For EUR/USD, a standard 100,000-unit lot has a pip value of $10. With a 25-pip stop and no extra costs, the estimated risk per lot is $250. The maximum size is 0.40 lots (40,000 EUR), assuming a minimum and increment of 0.01 lot.</p>
+<h2>How are pips calculated for JPY pairs?</h2><p>Most currency pairs use 0.0001 as one pip; pairs quoted in Japanese yen use 0.01. For example, one standard 100,000-unit USD/JPY lot has a pip value of 1,000 JPY, which must be converted into your account currency when it is not JPY. Fractional pip quotes do not change the conventional pip size.</p>
+<h2>What exchange rate should I use?</h2><p>The second currency in a pair is the quote currency. If it matches your account currency, no conversion is needed. Otherwise, enter how many units of your account currency equal one unit of the quote currency. For a GBP account trading EUR/USD, for instance, if 1 USD equals 0.80 GBP, enter 0.80. Use the relevant current broker conversion rate; the example is illustrative and this calculator does not fetch live prices.</p>
+<h2>Limitations</h2><p>This calculator estimates stop-based risk, not margin or buying power. Include only spread, slippage and fees not already reflected in your stop distance. Lot sizes and trading conditions vary by broker. Actual fills, rate changes and losses may differ from estimates, and stop orders do not guarantee a maximum loss. The tool does not recommend a trade or risk level.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="pip-value-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Pip Value Calculator →</strong><p>Explore how the value of a pip changes with position size.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="risk-reward-calculator">Risk/Reward Calculator →</a><a href="position-size-calculator">Position Size Calculator →</a><a href="xauusd-position-size-calculator">XAUUSD Position Size Calculator →</a><a href="futures-position-size-calculator">Futures Position Size Calculator →</a></div></section></div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const el=id=>document.getElementById(id);
+const fields=["balance","risk","stop","slippage","contract","minLot","lotStep","cost"],outputs=["lot","budget","pipValue","perLot","units","total","pct","remaining"];
+function model(v){
+ const pipSize=v.pair.endsWith("/JPY")?0.01:0.0001;
+ const budget=v.balance*v.risk/100,pipValue=pipSize*v.contract*v.rate,perLot=(v.stop+v.slippage)*pipValue+v.cost;
+ const scale=1e8,min=Math.round(v.minLot*scale),step=Math.round(v.lotStep*scale);
+ if(![budget,pipValue,perLot,min,step].every(Number.isFinite)||perLot<=0||pipValue<=0||min<1||step<1||Math.abs(min/scale-v.minLot)>1e-12||Math.abs(step/scale-v.lotStep)>1e-12)return null;
+ const max=budget/perLot*scale;if(!Number.isFinite(max)||max>Number.MAX_SAFE_INTEGER)return null;
+ const tolerance=Number.EPSILON*8*Math.max(1,max,min,step);
+ let ticks=max+tolerance>=min?min+Math.floor((max-min+tolerance)/step)*step:0;
+ let lot=ticks/scale,total=lot*perLot;
+ if(total>budget+Number.EPSILON*16*Math.max(budget,total)){ticks=ticks-step>=min?ticks-step:0;lot=ticks/scale;total=lot*perLot;}
+ return {lot,budget,pipValue,perLot,units:lot*v.contract,total,pct:total/v.balance*100,remaining:Math.max(0,budget-total)};
+}
+function fmt(x,min=0){return x.toLocaleString("en-US",{minimumFractionDigits:min,maximumFractionDigits:8});}
+function money(x,c){return x.toLocaleString("en-US",{style:"currency",currency:c,minimumFractionDigits:2,maximumFractionDigits:8});}
+function fail(msg){el("error").textContent=msg;outputs.forEach(id=>el(id).textContent="—");}
+function calculate(){
+ const currency=el("currency").value,pair=el("pair").value,quote=pair.split("/")[1],inputs=fields.map(el);
+ if(currency!==quote)inputs.push(el("rate"));
+ if(inputs.some(e=>!Number.isFinite(e.valueAsNumber)||!e.validity.valid)){fail("Enter valid values, including the exchange rate if required.");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));v.pair=pair;if(currency===quote)v.rate=1;
+ const r=model(v);if(!r){fail("Check lot settings, risk inputs and exchange rate. Lot settings support up to eight decimal places.");return;}
+ el("error").textContent="";
+ for(const id of outputs)el(id).textContent=id==="pct"?fmt(r[id])+"%":id==="lot"?fmt(r[id],2):id==="units"?fmt(r[id]):money(r[id],currency);
+ if(r.lot===0&&v.risk>0)el("error").textContent="The risk budget does not cover the minimum lot.";
+}
+function conversion(){const currency=el("currency").value,quote=el("pair").value.split("/")[1],same=currency===quote;el("rateLabel").style.display=same?"none":"";el("rateText").textContent=currency+" per 1 "+quote;el("rate").value=same?"1":"";calculate();}
+["pair","currency"].forEach(id=>el(id).addEventListener("change",conversion));[...fields,"rate"].forEach(id=>el(id).addEventListener("input",calculate));conversion();
+</script></body></html>
