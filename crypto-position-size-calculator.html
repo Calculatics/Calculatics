@@ -51,7 +51,8 @@ function model(v){
  const perUnit=Math.abs(v.entry-exit)+feePerUnit;
  const budget=v.balance*v.risk/100,capitalPerUnit=v.entry/lev+v.entry*v.entryFee/100;
  const riskOnly=budget/perUnit,capitalMax=v.balance/capitalPerUnit,raw=Math.min(riskOnly,capitalMax);
- const scale=1e12,min=Math.round(v.minQty*scale),step=Math.round(v.step*scale),max=raw*scale;
+ const digits=n=>n.toFixed(12).replace(/0+$/,'').split('.')[1]?.length||0;
+ const scale=10**Math.max(digits(v.minQty),digits(v.step)),min=Math.round(v.minQty*scale),step=Math.round(v.step*scale),max=raw*scale;
  if(![min,step,max,perUnit,budget,capitalPerUnit].every(Number.isFinite)||!Number.isSafeInteger(min)||!Number.isSafeInteger(step)||min<1||step<1||max>Number.MAX_SAFE_INTEGER||Math.abs(v.minQty-min/scale)>1e-14||Math.abs(v.step-step/scale)>1e-14||perUnit<=0)return null;
  const tolerance=Math.min(.25,8*Number.EPSILON*Math.max(1,max));
  // Exchange quantities are modeled as whole multiples of the step; minQty is a lower limit.
