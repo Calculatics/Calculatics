@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/theme.js?v=20261216"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Payroll Calculator | Calculatics</title><meta name="description" content="Estimate Texas take-home pay for 2026 or 2027, including federal withholding, Social Security, Medicare, salary or hourly wages and deductions.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/texas-payroll-calculator">
+<link rel="stylesheet" href="/theme.css?v=20261216">
+</head><body><header class="site-header"><div class="container nav"><a class="brand" href="./">Calculatics.com</a><a class="back" href="./">← All calculators</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div></header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/finance">Finance calculators →</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="finance">← Finance calculators</a><h1>Texas Payroll Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="year">Tax year<select id="year"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+<label for="mode">Pay type<select id="mode"><option value="salary">Annual salary</option><option value="hourly">Hourly</option></select></label>
+<label for="periods">Pay frequency<select id="periods"><option value="52">Weekly (52)</option><option value="26" selected>Biweekly (26)</option><option value="24">Semimonthly (24)</option><option value="12">Monthly (12)</option></select></label>
+<label for="salary" id="salaryLabel">Annual salary ($)<input id="salary" type="number" inputmode="decimal" value="60000" min="0" max="1000000000" step="any"></label>
+<label for="rate" data-hourly style="display:none">Hourly rate ($)<input id="rate" type="number" inputmode="decimal" value="25" min="0" max="1000000000" step="any"></label>
+<label for="hours" data-hourly style="display:none">Regular hours this pay period<input id="hours" type="number" inputmode="decimal" value="80" min="0" max="1000000000" step="any"></label>
+<label for="otHours" data-hourly style="display:none">Overtime hours this pay period<input id="otHours" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="otMultiplier" data-hourly style="display:none">Overtime pay multiplier (×)<input id="otMultiplier" type="number" inputmode="decimal" value="1.5" min="0" max="1000000000" step="any"></label>
+<label for="status">W-4 filing status<select id="status"><option value="single">Single / married filing separately</option><option value="married">Married filing jointly</option><option value="head">Head of household</option></select></label>
+<label for="twoJobs">W-4 Step 2(c) checkbox<select id="twoJobs"><option value="no">Not checked</option><option value="yes">Checked</option></select></label>
+<label for="fedDed" >Pre-tax deductions exempt from federal income tax only ($ per pay period)<input id="fedDed" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="bothDed" >Pre-tax deductions exempt from federal tax and FICA ($ per pay period)<input id="bothDed" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="afterDed" >After-tax deductions ($ per pay period)<input id="afterDed" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<details><summary>Additional W-4 and year-to-date details</summary>
+<label for="otherIncome" >W-4 Step 4(a) other income ($ annually)<input id="otherIncome" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="w4Deductions" >W-4 Step 4(b) deductions ($ annually)<input id="w4Deductions" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="credits" >W-4 Step 3 credits ($ annually)<input id="credits" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="extraWithhold" >W-4 Step 4(c) extra withholding ($ per pay period)<input id="extraWithhold" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="ytdSS" >Social Security taxable wages before this paycheck ($ year-to-date)<input id="ytdSS" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="ytdMed" >Medicare taxable wages before this paycheck ($ year-to-date)<input id="ytdMed" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<p>Defaults assume the first paycheck of the year. For later paychecks, enter prior taxable wages from the same employer to estimate wage-limit effects.</p></details>
+<p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results trading-results outlined-results" aria-live="polite"><div class="main-result"><span>Estimated take-home pay per paycheck</span><strong id="net">—</strong></div><div class="result-grid"><div><span>Gross pay</span><strong id="gross">—</strong></div>
+<div><span>Federal income tax withheld</span><strong id="fed">—</strong></div>
+<div><span>Texas state income tax</span><strong id="state">—</strong></div>
+<div><span>Social Security</span><strong id="ss">—</strong></div>
+<div><span>Medicare</span><strong id="medicare">—</strong></div>
+<div><span>Additional Medicare withholding</span><strong id="addMed">—</strong></div>
+<div><span>Total taxes withheld</span><strong id="taxes">—</strong></div>
+<div><span>Other deductions</span><strong id="deductions">—</strong></div>
+<div><span>Annualized gross pay</span><strong id="annualGross">—</strong></div>
+<div><span>Take-home percentage</span><strong id="netPct">—</strong></div></div></div></section>
+<p class="intro calc-description">Estimate your Texas paycheck for 2026 or 2027 from salary or hourly wages, pay frequency, W-4 information and deductions. Includes federal income tax withholding, Social Security and Medicare. Designed for regular employee wages, not employer payroll processing.</p>
+<section class="info"><h2>How is Texas take-home pay calculated?</h2><p>Texas does not levy a personal state income tax. Federal withholding depends on pay and W-4 details, while Social Security and Medicare apply to covered wages. Subtract these amounts and other deductions from gross pay. See the <a href="https://www.texas.gov/business-taxes/taxes">Texas state tax overview</a>.</p>
+<h2>Federal withholding in 2026 and 2027</h2><p>This estimator uses the annual percentage method for regular wages from Worksheet 1A in IRS Publication 15-T. Select the year of your paycheck. It includes modern W-4 filing statuses, Step 2(c) and optional Steps 3 and 4 entries. Withholding is not the same as your ultimate annual tax liability.</p>
+<h2>Social Security and Medicare</h2><p>Employee Social Security withholding is 6.2% up to covered annual wages of $184,500 in 2026 or $192,300 in 2027. Medicare employee withholding is 1.45% without a wage cap; employers withhold an extra 0.9% above $200,000 in annual Medicare wages from that employer. Enter prior year-to-date wages for the current paycheck.</p>
+<h2>How to enter payroll deductions</h2><p>Use the category matching your payroll records. Traditional pre-tax retirement contributions generally reduce federal taxable wages but not Social Security or Medicare wages. Some qualified benefits reduce both. After-tax deductions reduce take-home pay without reducing taxable wages. This tool applies the categories entered and does not determine eligibility.</p>
+<h2>Sources and limitations</h2><p>Rates checked December 21, 2026 against <a href="https://www.irs.gov/pub/irs-prior/p15t--2026.pdf">2026 IRS Publication 15-T</a>, <a href="https://www.irs.gov/pub/irs-prior/p15t--2027.pdf">2027 IRS Publication 15-T</a>, <a href="https://www.irs.gov/taxtopics/tc751">IRS withholding rates</a> and <a href="https://www.ssa.gov/cola/factsheets/2027.html">SSA wage limits</a>. This is an estimate for regular Texas employee wages and a 2020-or-later W-4. It excludes separately paid supplemental wages, tips, nonresident alien adjustments, exempt workers, special payroll schedules, employer taxes and other states' withholding. Overtime is based on the entered hours and multiplier, not a determination of eligibility. Payroll rounding and actual withholding may differ. Check your payroll records and current official rules.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="budget-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Budget Calculator →</strong><p>Plan monthly spending using estimated take-home pay.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="savings-calculator">Savings Calculator →</a><a href="commute-cost-calculator">Commute Cost Calculator →</a><a href="debt-payoff-calculator">Debt Payoff Calculator →</a></div></section></div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const el=id=>document.getElementById(id),tables={"2026":{"single":[[7500,0],[19900,1240],[57900,5800],[113200,17966],[209275,41024],[263725,58448],[648100,192979.25]],"married":[[19300,0],[44100,2480],[120100,11600],[230700,35932],[422850,82048],[531750,116896],[788000,206583.5]],"head":[[15550,0],[33250,1770],[83000,7740],[121250,16155],[217300,39207],[271750,56631],[656150,191171]],"single2":[[8050,0],[14250,620],[33250,2900],[60900,8983],[108938,20512],[136163,29224],[328350,96489.63]],"married2":[[16100,0],[28500,1240],[66500,5800],[121800,17966],[217875,41024],[272325,58448],[400450,103291.75]],"head2":[[12075,0],[20925,885],[45800,3870],[64925,8077.5],[112950,19603.5],[140175,28315.5],[332375,95585.5]]},"2027":{"single":[[8000,0],[20800,1280],[60025,5987],[117125,18549],[216325,42357],[272550,60349],[669375,199237.75]],"married":[[20300,0],[45900,2560],[124350,11974],[238550,37098],[436950,84714],[549400,120698],[813950,213290.5]],"head":[[16325,0],[34575,1825],[85975,7993],[125425,16672],[224625,40480],[280875,58480],[677675,197360]],"single2":[[8300,0],[14700,640],[34313,2993.5],[62863,9274.5],[112463,21178.5],[140575,30174.5],[338988,99618.88]],"married2":[[16600,0],[29400,1280],[68625,5987],[125725,18549],[224925,42357],[281150,60349],[413425,106645.25]],"head2":[[12463,0],[21588,912.5],[47288,3996.5],[67013,8336],[116613,20240],[144738,29240],[343138,98680]]}};
+const basic=["fedDed","bothDed","afterDed","otherIncome","w4Deductions","credits","extraWithhold","ytdSS","ytdMed"],outputs=["net","gross","fed","state","ss","medicare","addMed","taxes","deductions","annualGross","netPct"];
+function calc(v,tables){
+ const cents=x=>Math.round((x+Number.EPSILON)*100)/100,n=v.periods;
+ const gross=cents(v.mode==="salary"?v.salary/n:v.rate*(v.hours+v.otHours*v.otMultiplier));
+ const beforeFica=cents(v.bothDed),fedOnly=cents(v.fedDed),after=cents(v.afterDed);
+ if(beforeFica+fedOnly+after>gross+1e-8)return null;
+ const federalWages=Math.max(0,gross-beforeFica-fedOnly),ficaWages=Math.max(0,gross-beforeFica),adjusted=Math.max(0,federalWages*n+v.otherIncome-v.w4Deductions-(v.twoJobs?0:v.status==="married"?12900:8600));
+ const schedule=tables[v.year][v.status+(v.twoJobs?"2":"")],rates=[.1,.12,.22,.24,.32,.35,.37];let annual=0;
+ for(let i=schedule.length-1;i>=0;i--){const [threshold,base]=schedule[i];if(adjusted>=threshold){annual=base+(adjusted-threshold)*rates[i];break;}}
+ const fed=cents(Math.max(0,(annual-v.credits)/n)+v.extraWithhold),ssLimit=v.year===2027?192300:184500;
+ const ss=cents(Math.max(0,Math.min(ficaWages,ssLimit-v.ytdSS))*.062),medicare=cents(ficaWages*.0145),addMed=cents(Math.max(0,Math.min(ficaWages,v.ytdMed+ficaWages-200000))*.009);
+ const taxes=cents(fed+ss+medicare+addMed),deductions=cents(beforeFica+fedOnly+after),net=cents(gross-taxes-deductions);
+ return {gross,fed,ss,medicare,addMed,state:0,taxes,deductions,net,annualGross:cents(gross*n),netPct:gross>0?net/gross*100:0};
+}
+function fail(msg){el("error").textContent=msg;outputs.forEach(id=>el(id).textContent="—");}
+function calculate(){const mode=el("mode").value,inputs=[...basic,...(mode==="salary"?["salary"]:["rate","hours","otHours","otMultiplier"])].map(el);
+ if(inputs.some(e=>!Number.isFinite(e.valueAsNumber)||!e.validity.valid)){fail("Enter valid non-negative amounts.");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));Object.assign(v,{mode,year:Number(el("year").value),periods:Number(el("periods").value),status:el("status").value,twoJobs:el("twoJobs").value==="yes"});
+ if(mode==="hourly"&&v.otMultiplier<1){fail("Overtime multiplier must be at least 1.");return;}
+ const r=calc(v,tables);if(!r){fail("Deductions cannot exceed gross pay.");return;}
+ el("error").textContent=r.net<0?"Withholding and deductions exceed gross pay; check the amounts entered.":"";
+ for(const id of outputs)el(id).textContent=id==="netPct"?r[id].toFixed(2)+"%":r[id].toLocaleString("en-US",{style:"currency",currency:"USD"});
+}
+function mode(){const hourly=el("mode").value==="hourly";el("salaryLabel").style.display=hourly?"none":"";document.querySelectorAll("[data-hourly]").forEach(e=>e.style.display=hourly?"":"none");calculate();}
+el("mode").addEventListener("change",mode);["year","periods","status","twoJobs"].forEach(id=>el(id).addEventListener("change",calculate));[...basic,"salary","rate","hours","otHours","otMultiplier"].forEach(id=>el(id).addEventListener("input",calculate));mode();
+</script></body></html>
