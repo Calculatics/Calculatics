@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/theme.js?v=20261216"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Position Size Calculator | Calculatics</title><meta name="description" content="Calculate cryptocurrency position size for spot and linear futures trades with stop-loss risk, trading fees, slippage, leverage and estimated margin.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/crypto-position-size-calculator">
+<link rel="stylesheet" href="/theme.css?v=20261216">
+</head><body><header class="site-header"><div class="container nav"><a class="brand" href="./">Calculatics.com</a><a class="back" href="./">← All calculators</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div></header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/crypto">Crypto calculators →</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="crypto">← Crypto calculators</a><h1>Crypto Position Size Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="mode">Market type<select id="mode"><option value="spot">Spot (unleveraged)</option><option value="linear">Linear futures / perpetuals</option></select></label>
+<label for="direction">Trade direction<select id="direction"><option value="long">Long</option><option value="short">Short</option></select></label>
+<label for="currency">Quote and account currency<select id="currency"><option>USD</option><option>USDT</option><option>USDC</option><option>EUR</option><option>GBP</option></select></label>
+<label for="balance">Account balance available for this trade<input id="balance" type="number" inputmode="decimal" value="10000" min="1e-8" max="1000000000000" step="any"></label>
+<label for="risk">Risk per trade (%)<input id="risk" type="number" inputmode="decimal" value="1" min="0" max="100" step="any"></label>
+<label for="entry">Entry price per coin<input id="entry" type="number" inputmode="decimal" value="50000" min="1e-12" max="1000000000000" step="any"></label>
+<label for="stop">Stop-loss price per coin<input id="stop" type="number" inputmode="decimal" value="48000" min="1e-12" max="1000000000000" step="any"></label>
+<label for="leverage" id="levLabel" style="display:none">Leverage (×)<input id="leverage" type="number" inputmode="decimal" value="1" min="1" max="1000" step="any"></label>
+<label for="entryFee">Entry fee (%)<input id="entryFee" type="number" inputmode="decimal" value="0.1" min="0" max="100" step="any"></label>
+<label for="exitFee">Exit fee (%)<input id="exitFee" type="number" inputmode="decimal" value="0.1" min="0" max="100" step="any"></label>
+<label for="slippage">Adverse stop slippage (%)<input id="slippage" type="number" inputmode="decimal" value="0" min="0" max="99.999999" step="any"></label>
+<label for="minQty">Minimum order quantity (coins)<input id="minQty" type="number" inputmode="decimal" value="0.000001" min="1e-12" max="9000" step="any"></label>
+<label for="step">Quantity increment (coins)<input id="step" type="number" inputmode="decimal" value="0.000001" min="1e-12" max="9000" step="any"></label>
+<p id="error" class="energy-input-error" role="status"></p>
+</div><div class="results trading-results outlined-results" aria-live="polite"><div class="main-result"><span>Maximum estimated position size (coins)</span><strong id="qty">—</strong></div><div class="result-grid"><div><span>Risk budget</span><strong id="budget">—</strong></div>
+<div><span>Position value</span><strong id="notional">—</strong></div>
+<div><span>Estimated margin / purchase value</span><strong id="margin">—</strong></div>
+<div><span>Estimated opening cost incl. entry fee</span><strong id="opening">—</strong></div>
+<div><span>Estimated entry + stop fees</span><strong id="fees">—</strong></div>
+<div><span>Estimated loss at stop</span><strong id="total">—</strong></div>
+<div><span>Account risk at this size</span><strong id="pct">—</strong></div>
+<div><span>Risk-only quantity (before capital limit)</span><strong id="riskOnly">—</strong></div>
+<div><span>Unused risk budget</span><strong id="remaining">—</strong></div></div></div></section>
+<p class="intro calc-description">Calculate the quantity of Bitcoin, Ethereum or another cryptocurrency that fits your chosen stop-loss risk and available capital. Compare unleveraged spot positions with quote-currency-settled linear futures and perpetuals, including estimated fees and adverse stop slippage. Enter prices in the same quote and account currency; no live price feed is required.</p>
+<section class="info"><h2>How to calculate crypto position size</h2><p>Determine the risk budget from account balance multiplied by the risk percentage. Estimate price loss per coin from entry to the adverse slippage-adjusted stop, then add fees on both entry and estimated exit values. Divide the risk budget by this loss per coin to find the risk-only quantity. The calculator also limits size using available account balance, estimated entry fees and purchase value or initial margin. It rounds down to a whole multiple of the quantity increment and returns zero below the minimum order quantity.</p>
+<h2>Worked example</h2><p>With a 10,000 USDT balance, a 1% risk budget, an illustrative BTC entry of 50,000 USDT and stop of 48,000 USDT, risk before fees is 2,000 USDT per coin. With no additional fees or slippage, the calculated quantity is 0.05 BTC, worth 2,500 USDT. Adding entry and exit fees reduces the estimated maximum quantity.</p>
+<h2>Spot vs leveraged crypto position sizing</h2><p>Spot purchases require the purchase value plus estimated entry fees. For linear futures or perpetuals, the simplified initial margin estimate is position value divided by leverage, before fees and exchange-specific adjustments. Leverage does not reduce the price loss per coin between entry and stop; it changes the capital required to establish the position. Exchange rules vary: see this <a href="https://www.bybit.com/en/help-center/article/Initial-Margin-USDT-Contract">example of linear contract initial margin</a>.</p>
+<h2>What are crypto trading fees and slippage?</h2><p>Enter estimated entry and exit percentage fees in your quote currency. Slippage here is an additional adverse percentage change applied to the stop price (lower for a long, higher for a short). Avoid double counting any costs already reflected in your prices. Set the quantity step and minimum to match your exchange.</p>
+<h2>Limitations</h2><p>The balance is assumed to be entirely available for this trade and denominated in the same currency as the price. USD, USDT and USDC are separate units; no conversion or stablecoin parity is assumed. This is for spot and linear contracts measured in underlying coin units, not inverse or coin-margined contracts. The margin and opening-cost figures exclude maintenance margin, close-fee reserves, funding, other positions, exchange minimum notional limits and liquidation rules. Actual stop fills and losses can differ substantially, particularly with leverage or gaps. This tool does not determine whether a position is feasible at a particular exchange, calculate liquidation price or recommend a trade.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="crypto-profit-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Crypto Profit Calculator →</strong><p>Estimate potential profit and loss including crypto trading fees.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="crypto-break-even-calculator">Crypto Break Even Calculator →</a><a href="risk-reward-calculator">Risk/Reward Calculator →</a><a href="leverage-calculator">Leverage Calculator →</a><a href="position-size-calculator">Position Size Calculator →</a></div></section></div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const el=id=>document.getElementById(id);
+const fields=["balance","risk","entry","stop","entryFee","exitFee","slippage","minQty","step"],outputs=["qty","budget","notional","margin","opening","fees","total","pct","riskOnly","remaining"];
+function model(v){
+ const lev=v.mode==="spot"?1:v.leverage;
+ if(v.direction==="long"?v.stop>=v.entry:v.stop<=v.entry)return null;
+ const exit=v.stop*(v.direction==="long"?1-v.slippage/100:1+v.slippage/100);
+ if(exit<=0||!Number.isFinite(exit))return null;
+ const feePerUnit=v.entry*v.entryFee/100+exit*v.exitFee/100;
+ const perUnit=Math.abs(v.entry-exit)+feePerUnit;
+ const budget=v.balance*v.risk/100,capitalPerUnit=v.entry/lev+v.entry*v.entryFee/100;
+ const riskOnly=budget/perUnit,capitalMax=v.balance/capitalPerUnit,raw=Math.min(riskOnly,capitalMax);
+ const digits=n=>n.toFixed(12).replace(/0+$/,'').split('.')[1]?.length||0;
+ const scale=10**Math.max(digits(v.minQty),digits(v.step)),min=Math.round(v.minQty*scale),step=Math.round(v.step*scale),max=raw*scale;
+ if(![min,step,max,perUnit,budget,capitalPerUnit].every(Number.isFinite)||!Number.isSafeInteger(min)||!Number.isSafeInteger(step)||min<1||step<1||max>Number.MAX_SAFE_INTEGER||Math.abs(v.minQty-min/scale)>1e-14||Math.abs(v.step-step/scale)>1e-14||perUnit<=0)return null;
+ const tolerance=Math.min(.25,8*Number.EPSILON*Math.max(1,max));
+ // Exchange quantities are modeled as whole multiples of the step; minQty is a lower limit.
+ let ticks=Math.floor((max+tolerance)/step)*step;
+ if(ticks<min)ticks=0;
+ let qty=ticks/scale;
+ if(qty*perUnit>budget+8*Number.EPSILON*Math.max(budget,qty*perUnit)||qty*capitalPerUnit>v.balance+8*Number.EPSILON*Math.max(v.balance,qty*capitalPerUnit)){
+ ticks=ticks-step>=min?ticks-step:0;qty=ticks/scale;
+ }
+ const notional=qty*v.entry,margin=notional/lev,fees=qty*feePerUnit,total=qty*perUnit;
+ return {qty,budget,riskOnly,notional,margin,opening:qty*capitalPerUnit,fees,total,pct:total/v.balance*100,remaining:Math.max(0,budget-total),exit,capitalLimited:capitalMax<riskOnly};
+}
+function fmt(x,min=0){return x.toLocaleString("en-US",{minimumFractionDigits:min,maximumFractionDigits:12});}
+function money(x,c){return fmt(x,2)+" "+c;}
+function fail(msg){el("error").textContent=msg;outputs.forEach(id=>el(id).textContent="—");}
+function calculate(){
+ const mode=el("mode").value,direction=el("direction").value,currency=el("currency").value,inputs=fields.map(el);if(mode==="linear")inputs.push(el("leverage"));
+ if(inputs.some(e=>!Number.isFinite(e.valueAsNumber)||!e.validity.valid)){fail("Enter valid inputs within the allowed ranges.");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));Object.assign(v,{mode,direction});if(mode==="spot")v.leverage=1;
+ if(direction==="long"?v.stop>=v.entry:v.stop<=v.entry){fail("For a long, the stop must be below entry; for a short, above entry.");return;}
+ const r=model(v);if(!r){fail("Check the prices and quantity settings. Try a larger quantity increment or smaller quantity.");return;}
+ el("error").textContent=r.qty===0&&v.risk>0?"The risk or available capital does not cover the minimum order quantity.":r.capitalLimited?"Position size is limited by the available capital.":"";
+ for(const id of outputs)el(id).textContent=id==="qty"||id==="riskOnly"?fmt(r[id]):id==="pct"?fmt(r[id])+"%":money(r[id],currency);
+}
+function market(){const spot=el("mode").value==="spot";el("levLabel").style.display=spot?"none":"";el("direction").options[1].disabled=spot;if(spot)el("direction").value="long";calculate();}
+el("mode").addEventListener("change",market);["currency","direction"].forEach(id=>el(id).addEventListener("change",calculate));[...fields,"leverage"].forEach(id=>el(id).addEventListener("input",calculate));market();
+</script></body></html>
