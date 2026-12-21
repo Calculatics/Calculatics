@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/theme.js?v=20261216"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Employer Payroll Calculator | Calculatics</title><meta name="description" content="Estimate annual Texas employer payroll costs, including employer Social Security, Medicare, FUTA, state unemployment tax and benefits per employee.">
+<link rel="stylesheet" href="styles.css?v=20261215-ai1"><link rel="canonical" href="https://calculatics.com/texas-employer-payroll-calculator">
+<link rel="stylesheet" href="/theme.css?v=20261216">
+</head><body><header class="site-header"><div class="container nav"><a class="brand" href="./">Calculatics.com</a><a class="back" href="./">← All calculators</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div></header>
+<nav class="calculator-mobile-nav" aria-label="Calculator navigation"><a href="/">← All calculators</a><a href="/business">Business calculators →</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></nav>
+<main class="calc-page"><div class="container"><a class="backlink" href="business">← Business calculators</a><h1>Texas Employer Payroll Calculator</h1>
+<section class="calculator"><div class="form">
+<label for="year">Tax year<select id="year"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+<label for="mode">Pay type<select id="mode"><option value="salary">Annual salary</option><option value="hourly">Hourly</option></select></label>
+<label for="salary" id="salaryLabel">Annual gross wages per employee ($)<input id="salary" type="number" inputmode="decimal" value="60000" min="0" max="1000000000" step="any"></label>
+<label for="hourly" data-hourly style="display:none">Hourly wage ($)<input id="hourly" type="number" inputmode="decimal" value="25" min="0" max="1000000" step="any"></label>
+<label for="hours" data-hourly style="display:none">Paid hours per week<input id="hours" type="number" inputmode="decimal" value="40" min="0" max="168" step="any"></label>
+<label for="weeks" data-hourly style="display:none">Paid weeks per year<input id="weeks" type="number" inputmode="decimal" value="52" min="0" max="53" step="any"></label>
+<label for="employees" >Number of employees with the same wages and costs<input id="employees" type="number" inputmode="decimal" value="1" min="1" max="100000" step="1"></label>
+<label for="periods">Pay frequency (for average cost)<select id="periods"><option value="52">Weekly (52)</option><option value="26" selected>Biweekly (26)</option><option value="24">Semimonthly (24)</option><option value="12">Monthly (12)</option></select></label>
+<label for="sutaRate" >Texas unemployment tax rate (%) — enter assigned rate<input id="sutaRate" type="number" inputmode="decimal" value="2.7" min="0" max="100" step="any"></label>
+<label for="futaRate" >Net federal unemployment (FUTA) rate (%)<input id="futaRate" type="number" inputmode="decimal" value="0.6" min="0" max="6" step="any"></label>
+<p>Illustrative state rate: 2.7%. The default federal rate assumes the maximum available state tax credit. Replace both with your applicable rates.</p>
+<label for="benefits" >Annual employer-paid benefits per employee ($)<input id="benefits" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="insurance" >Annual workers' compensation / insurance cost per employee ($)<input id="insurance" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="other" >Other annual employer costs per employee ($)<input id="other" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<details><summary>Optional taxable wage adjustments</summary>
+<p>Enter wage amounts already included in gross wages but excluded from each tax, not employer benefits added above. Use only verified exclusions for the applicable tax.</p>
+<label for="ssExempt" >Annual wages excluded from Social Security ($)<input id="ssExempt" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="medExempt" >Annual wages excluded from Medicare ($)<input id="medExempt" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="futaExempt" >Annual wages excluded from FUTA ($)<input id="futaExempt" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+<label for="sutaExempt" >Annual wages excluded from Texas unemployment tax ($)<input id="sutaExempt" type="number" inputmode="decimal" value="0" min="0" max="1000000000" step="any"></label>
+</details><p id="error" role="status" class="energy-input-error"></p>
+</div><div class="results trading-results outlined-results" aria-live="polite"><div class="main-result"><span>Estimated total annual employer cost (all employees)</span><strong id="total">—</strong></div><div class="result-grid"><div><span>Annual gross wages per employee</span><strong id="gross">—</strong></div>
+<div><span>Employer Social Security per employee</span><strong id="ss">—</strong></div>
+<div><span>Employer Medicare per employee</span><strong id="medicare">—</strong></div>
+<div><span>FUTA per employee</span><strong id="futa">—</strong></div>
+<div><span>Texas unemployment tax per employee</span><strong id="suta">—</strong></div>
+<div><span>Total employer taxes per employee</span><strong id="taxes">—</strong></div>
+<div><span>Benefits and other costs per employee</span><strong id="extras">—</strong></div>
+<div><span>Total annual cost per employee</span><strong id="perWorker">—</strong></div>
+<div><span>Average monthly cost (all employees)</span><strong id="monthly">—</strong></div>
+<div><span>Average cost per pay period per employee</span><strong id="perPay">—</strong></div>
+<div><span>Additional cost above gross wages (%)</span><strong id="burden">—</strong></div></div></div></section>
+<p class="intro calc-description" role="note"><strong>Estimate only:</strong> Calculatics is not a tax adviser or payroll service provider. Verify results against current official guidance or with a qualified professional before relying on them.</p>
+<p class="intro calc-description">Calculate the annual total cost of employing staff in Texas, including gross wages, employer payroll taxes and optional benefits. Use one employee or a group with identical wages, taxable adjustments and costs. For an individual employee's take-home pay, use our <a href="texas-paycheck-calculator">Texas Paycheck Calculator</a>.</p>
+<section class="info"><h2>What payroll taxes does a Texas employer pay?</h2><p>For covered wages, employer Social Security is 6.2% up to annual wages of $184,500 in 2026 and $192,300 in 2027. Employer Medicare is 1.45% on covered wages without a wage cap. Employers do not match the employee-only Additional Medicare withholding. Federal and state unemployment taxes are generally employer costs rather than employee deductions.</p>
+<h2>Federal and Texas unemployment tax</h2><p>FUTA applies to the first $7,000 of applicable wages at a statutory 6% rate. A maximum 5.4% credit may reduce it to 0.6% when the employer meets the requirements. Enter the applicable net rate, including any credit reduction; the calculator does not determine eligibility. Under Texas Labor Code section 201.082, the state unemployment wage base is $9,000 per employee per calendar year. Enter your assigned Texas Workforce Commission tax rate. The example rate is not a determination of your tax rate.</p>
+<h2>Calculating total employment cost</h2><p>Add gross wages, the employer's Social Security and Medicare contributions, federal unemployment tax, Texas unemployment tax, employer-paid benefits, insurance and any other costs. Employee withholding is part of gross wages, not a separate additional employer cost. Monthly and pay-period outputs are annual averages; actual unemployment and Social Security costs may be concentrated earlier in the year.</p>
+<h2>Example</h2><p>For $60,000 annual covered wages, a 2.7% illustrative Texas unemployment rate and 0.6% net FUTA rate, estimated employer contributions are $3,720 Social Security, $870 Medicare, $42 FUTA and $243 Texas unemployment tax. Before benefits or other costs, the annual estimated payroll cost is $64,875.</p>
+<h2>Sources and limitations</h2><p>Reviewed December 21, 2026 using <a href="https://www.irs.gov/publications/p15">IRS Publication 15</a>, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/futa-credit-reduction">IRS FUTA credit guidance</a>, <a href="https://www.ssa.gov/cola/factsheets/2027.html">SSA wage limits</a>, and <a href="https://tcss.legis.texas.gov/resources/LA/htm/LA.201.htm">Texas Labor Code section 201.082</a>. Estimates assume full calendar-year wages for regular covered employees at one employer. Future credit reductions, employer-specific rates, benefit tax treatment, exemptions, multi-state employment, successor employers, payroll filings, and special assessments or exclusions must be verified independently. Include taxable benefits in the applicable wage estimates without double-counting their cost. The calculator does not determine tax liability or prepare and file payroll reports.</p></section>
+<section class="calc-journey" aria-labelledby="journey-heading"><h2 id="journey-heading">What to calculate next?</h2><a class="calc-journey-primary" href="texas-paycheck-calculator"><span class="calc-journey-eyebrow">Suggested next step</span><strong>Texas Paycheck Calculator →</strong><p>Calculate an employee's estimated take-home pay and withholding.</p></a><h3>Other useful calculators</h3><div class="calc-journey-list"><a href="employee-vs-contractor-cost-calculator">Employee vs Contractor Cost Calculator →</a><a href="break-even-calculator">Break-Even Calculator →</a><a href="profit-margin-calculator">Profit Margin Calculator →</a></div></section></div></main><footer><div class="container"><p>Calculatics provides calculators for informational and educational purposes only. Results are estimates and accuracy is not guaranteed. Nothing on this website constitutes financial, investment, tax or legal advice.</p><nav aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0"><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Disclaimer</a></nav><p>© 2026 Calculatics</p></div></footer>
+<script>
+const el=id=>document.getElementById(id),basic=["employees","sutaRate","futaRate","benefits","insurance","other","ssExempt","medExempt","futaExempt","sutaExempt"],outputs=["total","gross","ss","medicare","futa","suta","taxes","extras","perWorker","monthly","perPay","burden"];
+function employer(v){
+ const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+ const gross=round(v.mode==="salary"?v.salary:v.hourly*v.hours*v.weeks);
+ if([v.ssExempt,v.medExempt,v.futaExempt,v.sutaExempt].some(x=>x>gross)||!Number.isInteger(v.employees)||v.employees<1)return null;
+ const ss=round(Math.min(gross-v.ssExempt,v.year===2027?192300:184500)*.062);
+ const medicare=round((gross-v.medExempt)*.0145),futa=round(Math.min(gross-v.futaExempt,7000)*v.futaRate/100),suta=round(Math.min(gross-v.sutaExempt,9000)*v.sutaRate/100);
+ const taxes=round(ss+medicare+futa+suta),extras=round(v.benefits+v.insurance+v.other),perWorker=round(gross+taxes+extras);
+ return {gross,ss,medicare,futa,suta,taxes,extras,perWorker,total:round(perWorker*v.employees),monthly:round(perWorker*v.employees/12),perPay:round(perWorker/v.periods),burden:gross>0?(taxes+extras)/gross*100:0};
+}
+function fail(msg){el("error").textContent=msg;outputs.forEach(id=>el(id).textContent="—");}
+function calculate(){const mode=el("mode").value,inputs=[...basic,...(mode==="salary"?["salary"]:["hourly","hours","weeks"])].map(el);
+ if(inputs.some(e=>!Number.isFinite(e.valueAsNumber)||!e.validity.valid)){fail("Enter valid amounts, rates and a whole number of employees.");return;}
+ const v=Object.fromEntries(inputs.map(e=>[e.id,e.valueAsNumber]));Object.assign(v,{mode,year:Number(el("year").value),periods:Number(el("periods").value)});
+ const r=employer(v);if(!r){fail("Excluded wages cannot exceed gross wages. Use a whole number of employees.");return;}
+ el("error").textContent="";
+ for(const id of outputs)el(id).textContent=id==="burden"?r[id].toFixed(2)+"%":r[id].toLocaleString("en-US",{style:"currency",currency:"USD"});
+}
+function mode(){const hourly=el("mode").value==="hourly";el("salaryLabel").style.display=hourly?"none":"";document.querySelectorAll("[data-hourly]").forEach(e=>e.style.display=hourly?"":"none");calculate();}
+el("mode").addEventListener("change",mode);["year","periods"].forEach(id=>el(id).addEventListener("change",calculate));[...basic,"salary","hourly","hours","weeks"].forEach(id=>el(id).addEventListener("input",calculate));mode();
+</script></body></html>
