@@ -1,0 +1,83 @@
+/* Shared spot-price and valuation logic for the Metals calculators. */
+(() => {
+"use strict";
+const TROY=31.1034768;
+const factors={g:1,ozT:TROY,dwt:TROY/20,oz:28.349523125,kg:1000};
+const el=id=>document.getElementById(id);
+const mode=document.querySelector("[data-metal-mode]").dataset.metalMode;
+const isScrap=mode==="scrap";
+const ids=["value","pureG","pureOz","gramPrice","totalG",...(isScrap?["melt","deduct"]:["perWeight","purityOut"])];
+const CACHE_MS=5*60*1000;
+const cacheKey=c=>"calculatics:metals:XAU:"+c;
+let requestVersion=0, activeQuote=null;
+const fmt=(v,max=4)=>v.toLocaleString("en-US",{maximumFractionDigits:max});
+const money=v=>v.toLocaleString("en-US",{style:"currency",currency:el("currency").value, currencyDisplay:"code", maximumFractionDigits:2});
+function num(id){
+ const e=el(id),v=e.valueAsNumber;
+ if(!Number.isFinite(v)||!e.validity.valid) throw new Error("Enter valid values within the allowed ranges.");
+ return v;
+}
+function valuation(lots, unit, spot, payout=100, fee=0){
+ const totalG=lots.reduce((s,l)=>s+l.weight*factors[unit],0);
+ const pureG=lots.reduce((s,l)=>s+l.weight*factors[unit]*l.purity,0);
+ const pureOz=pureG/TROY, melt=pureOz*spot;
+ const value=Math.max(0,melt*payout/100-fee);
+ return {totalG,pureG,pureOz,melt,value,deduct:melt-value,gramPrice:spot/TROY};
+}
+function calculate(){
+ ids.forEach(id=>el(id).textContent="—");el("error").textContent="";
+ if(el("spot").value==="")return;
+ try {
+  const spot=num("spot"),unit=el("unit").value;
+  const lots=Array.from({length:isScrap?3:1},(_,j)=>({weight:num("weight"+(j+1)),purity:Number(el("purity"+(j+1)).value)}));
+  const r=valuation(lots,unit,spot,isScrap?num("payout"):100,isScrap?num("fee"):0);
+  el("value").textContent=money(r.value);
+  el("pureG").textContent=fmt(r.pureG,8);el("pureOz").textContent=fmt(r.pureOz,8);el("totalG").textContent=fmt(r.totalG,8);el("gramPrice").textContent=money(r.gramPrice);
+  if(isScrap){el("melt").textContent=money(r.melt);el("deduct").textContent=money(r.deduct);}
+  else{el("perWeight").textContent=money(spot*factors[unit]*lots[0].purity/TROY);el("purityOut").textContent=fmt(lots[0].purity*100,4)+"%";}
+ } catch(e){el("error").textContent=e.message;ids.forEach(id=>el(id).textContent="—");}
+}
+function validQuote(q,c){
+ return !!q&&q.currency===c&&q.symbol==="XAU"&&Number.isFinite(q.price)&&q.price>=0.000001&&q.price<=1e12&&Number.isFinite(Date.parse(q.updatedAt))&&Date.parse(q.updatedAt)<=Date.now()+60000;
+}
+function cached(c){
+ try{const q=JSON.parse(localStorage.getItem(cacheKey(c)));return validQuote(q,c)&&Number.isFinite(q.savedAt)&&q.savedAt<=Date.now()?q:null;}catch{return null;}
+}
+function showQuote(q,reason){
+ activeQuote=q;
+ el("spot").value=String(q.price);
+ const age=Date.now()-Date.parse(q.updatedAt);
+ const stamp=new Date(q.updatedAt).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"medium",timeZone:"UTC"})+" UTC";
+ el("price-status").textContent=(reason?reason+" · ":"")+(age>CACHE_MS?"Older market quote":"Latest available quote")+" · "+stamp+(age>CACHE_MS?" · Check the price before using.":"");
+ calculate();
+}
+async function loadQuote(){
+ const version=++requestVersion,c=el("currency").value,old=cached(c);
+ const button=el("refresh-price");
+ if(old&&Date.now()-old.savedAt<CACHE_MS){showQuote(old,"Cached quote");button.disabled=false;return;}
+ button.disabled=true;
+ el("price-status").textContent="Retrieving market quote…";
+ let timeout;
+ try{
+  const controller=new AbortController();timeout=setTimeout(()=>controller.abort(),8000);
+  const response=await fetch("https://api.gold-api.com/price/XAU"+(c==="USD"?"":"/"+c),{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});
+  if(!response.ok)throw new Error("Quote unavailable");
+  const q=await response.json();
+  if(!validQuote(q,c))throw new Error("Invalid quote");
+  const fresh={price:q.price,currency:q.currency,symbol:q.symbol,updatedAt:q.updatedAt,savedAt:Date.now()};
+  try{localStorage.setItem(cacheKey(c),JSON.stringify(fresh));}catch{}
+  if(version===requestVersion)showQuote(fresh,"");
+ }catch{
+  if(version===requestVersion){
+   if(old)showQuote(old,"Feed unavailable; saved quote");
+   else if(activeQuote&&activeQuote.currency===c)showQuote(activeQuote,"Feed unavailable; previous quote");
+   else {el("price-status").textContent="Market price unavailable. Enter your own price in "+c+" per troy ounce.";calculate();}
+  }
+ }finally{clearTimeout(timeout);if(version===requestVersion)button.disabled=false;}
+}
+el("spot").addEventListener("input",()=>{requestVersion++;activeQuote=null;el("refresh-price").disabled=false;el("price-status").textContent=el("spot").value?"Manual price · "+el("currency").value+" per troy ounce":"Enter your own price or refresh the market quote.";calculate();});
+el("currency").addEventListener("change",()=>{activeQuote=null;el("spot").value="";calculate();loadQuote();});
+el("refresh-price").addEventListener("click",loadQuote);
+document.querySelectorAll("[data-metal-mode] input:not(#spot),[data-metal-mode] select:not(#currency)").forEach(e=>e.addEventListener("input",calculate));
+calculate();loadQuote();
+})();
