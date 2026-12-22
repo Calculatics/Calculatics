@@ -4,14 +4,16 @@
 const TROY=31.1034768;
 const factors={g:1,ozT:TROY,dwt:TROY/20,oz:28.349523125,kg:1000};
 const el=id=>document.getElementById(id);
-const mode=document.querySelector("[data-metal-mode]").dataset.metalMode;
+const config=document.querySelector("[data-metal-mode]").dataset;
+const mode=config.metalMode;
+const symbol=config.metalSymbol||"XAU";
 const isScrap=mode==="scrap";
 const ids=["value","pureG","pureOz","gramPrice","totalG",...(isScrap?["melt","deduct"]:["perWeight","purityOut"])];
 const CACHE_MS=5*60*1000;
-const cacheKey=c=>"calculatics:metals:XAU:"+c;
+const cacheKey=c=>"calculatics:metals:"+symbol+":"+c;
 let requestVersion=0, activeQuote=null;
 const fmt=(v,max=4)=>v.toLocaleString("en-US",{maximumFractionDigits:max});
-const money=v=>v.toLocaleString("en-US",{style:"currency",currency:el("currency").value, currencyDisplay:"code", maximumFractionDigits:2});
+const money=(v,precision=2)=>v.toLocaleString("en-US",{style:"currency",currency:el("currency").value, currencyDisplay:"code", maximumFractionDigits:precision});
 function num(id){
  const e=el(id),v=e.valueAsNumber;
  if(!Number.isFinite(v)||!e.validity.valid) throw new Error("Enter valid values within the allowed ranges.");
@@ -32,13 +34,13 @@ function calculate(){
   const lots=Array.from({length:isScrap?3:1},(_,j)=>({weight:num("weight"+(j+1)),purity:Number(el("purity"+(j+1)).value)}));
   const r=valuation(lots,unit,spot,isScrap?num("payout"):100,isScrap?num("fee"):0);
   el("value").textContent=money(r.value);
-  el("pureG").textContent=fmt(r.pureG,8);el("pureOz").textContent=fmt(r.pureOz,8);el("totalG").textContent=fmt(r.totalG,8);el("gramPrice").textContent=money(r.gramPrice);
+  el("pureG").textContent=fmt(r.pureG,8);el("pureOz").textContent=fmt(r.pureOz,8);el("totalG").textContent=fmt(r.totalG,8);el("gramPrice").textContent=money(r.gramPrice,symbol==="XAG"?4:2);
   if(isScrap){el("melt").textContent=money(r.melt);el("deduct").textContent=money(r.deduct);}
-  else{el("perWeight").textContent=money(spot*factors[unit]*lots[0].purity/TROY);el("purityOut").textContent=fmt(lots[0].purity*100,4)+"%";}
+  else{el("perWeight").textContent=money(spot*factors[unit]*lots[0].purity/TROY,symbol==="XAG"?4:2);el("purityOut").textContent=fmt(lots[0].purity*100,4)+"%";}
  } catch(e){el("error").textContent=e.message;ids.forEach(id=>el(id).textContent="—");}
 }
 function validQuote(q,c){
- return !!q&&q.currency===c&&q.symbol==="XAU"&&Number.isFinite(q.price)&&q.price>=0.000001&&q.price<=1e12&&Number.isFinite(Date.parse(q.updatedAt))&&Date.parse(q.updatedAt)<=Date.now()+60000;
+ return !!q&&q.currency===c&&q.symbol===symbol&&Number.isFinite(q.price)&&q.price>=0.000001&&q.price<=1e12&&Number.isFinite(Date.parse(q.updatedAt))&&Date.parse(q.updatedAt)<=Date.now()+60000;
 }
 function cached(c){
  try{const q=JSON.parse(localStorage.getItem(cacheKey(c)));return validQuote(q,c)&&Number.isFinite(q.savedAt)&&q.savedAt<=Date.now()?q:null;}catch{return null;}
@@ -60,7 +62,7 @@ async function loadQuote(){
  let timeout;
  try{
   const controller=new AbortController();timeout=setTimeout(()=>controller.abort(),8000);
-  const response=await fetch("https://api.gold-api.com/price/XAU"+(c==="USD"?"":"/"+c),{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});
+  const response=await fetch("https://api.gold-api.com/price/"+symbol+(c==="USD"?"":"/"+c),{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});
   if(!response.ok)throw new Error("Quote unavailable");
   const q=await response.json();
   if(!validQuote(q,c))throw new Error("Invalid quote");
