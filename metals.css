@@ -13,3 +13,10 @@
 :root[data-theme="dark"] .calc-page .metal-results{--result-accent:#ffd16e;--result-text:#ffd16e}
 :root[data-theme="dark"] .metal-hub .investing-hub-card span{color:#ffd16e}
 @media(min-width:1060px){.site-header .nav #category-navigation{gap:clamp(6px,.75vw,11px)}}
+
+.metal-batch-actions{margin:0 0 18px}
+.metal-add-batch,.metal-remove-batch{font:inherit;font-size:14px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--muted);border-radius:8px;padding:9px 12px;cursor:pointer;min-height:44px}
+.metal-add-batch{width:100%}
+.metal-remove-batch{margin-top:10px}
+.metal-add-batch:hover,.metal-remove-batch:hover{border-color:var(--text)}
+.metal-add-batch:focus-visible,.metal-remove-batch:focus-visible{outline:2px solid var(--text);outline-offset:3px}

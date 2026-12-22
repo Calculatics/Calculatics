@@ -31,7 +31,7 @@ function calculate(){
  if(el("spot").value==="")return;
  try {
   const spot=num("spot"),unit=el("unit").value;
-  const lots=Array.from({length:isScrap?3:1},(_,j)=>({weight:num("weight"+(j+1)),purity:Number(el("purity"+(j+1)).value)}));
+  const lots=isScrap?Array.from(document.querySelectorAll(".metal-lot"),lot=>({weight:num(lot.querySelector("input").id),purity:Number(lot.querySelector("select").value)})):[{weight:num("weight1"),purity:Number(el("purity1").value)}];
   const r=valuation(lots,unit,spot,isScrap?num("payout"):100,isScrap?num("fee"):0);
   el("value").textContent=money(r.value);
   el("pureG").textContent=fmt(r.pureG,8);el("pureOz").textContent=fmt(r.pureOz,8);el("totalG").textContent=fmt(r.totalG,8);el("gramPrice").textContent=money(r.gramPrice,symbol==="XAG"?4:2);
@@ -80,6 +80,33 @@ async function loadQuote(){
 el("spot").addEventListener("input",()=>{requestVersion++;activeQuote=null;el("refresh-price").disabled=false;el("price-status").textContent=el("spot").value?"Manual price · "+el("currency").value+" per troy ounce":"Enter your own price or refresh the market quote.";calculate();});
 el("currency").addEventListener("change",()=>{activeQuote=null;el("spot").value="";calculate();loadQuote();});
 el("refresh-price").addEventListener("click",loadQuote);
-document.querySelectorAll("[data-metal-mode] input:not(#spot),[data-metal-mode] select:not(#currency)").forEach(e=>e.addEventListener("input",calculate));
+document.querySelector("[data-metal-mode] .form").addEventListener("input",event=>{
+ if(event.target.matches("input:not(#spot),select:not(#currency)"))calculate();
+});
+if(isScrap&&el("add-batch")){
+ const add=el("add-batch"),first=document.querySelector(".metal-lot");
+ const metal=symbol==="XAG"?"Silver":"Gold";
+ let nextId=2;
+ function renumber(){
+  document.querySelectorAll(".metal-lot").forEach((lot,i)=>{
+   lot.querySelector("legend").textContent=metal+" batch "+(i+1);
+   const remove=lot.querySelector(".metal-remove-batch");
+   if(remove)remove.setAttribute("aria-label","Remove batch "+(i+1));
+  });
+ }
+ add.addEventListener("click",()=>{
+  const lot=first.cloneNode(true),n=nextId++;
+  const weight=lot.querySelector("input"),purity=lot.querySelector("select");
+  lot.querySelector('label[for="weight1"]').htmlFor="weight"+n;
+  lot.querySelector('label[for="purity1"]').htmlFor="purity"+n;
+  weight.id="weight"+n;weight.value="0";
+  purity.id="purity"+n;purity.value=first.querySelector("select").value;
+  const remove=document.createElement("button");
+  remove.type="button";remove.className="metal-remove-batch";remove.textContent="Remove batch";
+  remove.addEventListener("click",()=>{lot.remove();renumber();calculate();add.focus();});
+  lot.append(remove);
+  add.parentElement.before(lot);renumber();calculate();weight.focus();
+ });
+}
 calculate();loadQuote();
 })();
