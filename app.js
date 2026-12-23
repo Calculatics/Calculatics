@@ -3,20 +3,11 @@ const searchForm = document.querySelector("#calculator-search");
 const searchInput = document.querySelector("#search");
 const results = document.querySelector("#results");
 
-const calculatorPaths = {
-  "Risk/Reward Calculator": "risk-reward-calculator",
-  "Profit & Loss Calculator": "trading-profit-loss-calculator",
-  "ROI Calculator": "roi-calculator"
-};
-
 const calculators = [...document.querySelectorAll(".category")].flatMap(section => {
   const category = section.querySelector("h2")?.textContent.trim() || "";
-  return [...section.querySelectorAll(".category-calculators span")].map(item => {
-    const name = item.textContent.trim();
-    const slug = calculatorPaths[name] ||
-      name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return { name, category, slug };
-  });
+  return [...section.querySelectorAll(".category-calculators a[href]")].map(item => ({
+    name: item.textContent.trim(), category, slug: item.getAttribute("href")
+  }));
 });
 
 // Highlight only the matching text, without inserting user input as HTML.
