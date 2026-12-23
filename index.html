@@ -20,7 +20,8 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
 .category-card .category-view{display:block;text-decoration:none}
 .category-card .category-view::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .category-calculators span>a{position:relative;z-index:1;display:block;color:inherit;text-decoration:none}
-.category-calculators span>a:hover{text-decoration:underline}
+.category-card .category-view>span{position:relative;z-index:1}
+.category-calculators span>a:hover,.category-card .category-view>span:hover{text-decoration:underline}
 .category-card a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
 </style>
 </head>
@@ -90,9 +91,7 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
         <span><a href="texas-paycheck-calculator">Texas Paycheck Calculator</a></span>
       </div>
 
-      <a class="category-view" href="finance">
-        View all Finance calculators →
-      </a>
+      <a class="category-view" href="finance"><span>View all Finance calculators →</span></a>
 
     </div>
 
@@ -123,9 +122,7 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
         <span><a href="rent-vs-buy-calculator">Rent vs Buy Calculator</a></span>
       </div>
 
-      <a class="category-view" href="property">
-        View all Property calculators →
-      </a>
+      <a class="category-view" href="property"><span>View all Property calculators →</span></a>
 
     </div>
 
@@ -156,9 +153,7 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
         <span><a href="ev-vs-gas-car-cost-calculator">EV vs Gas Car Cost Calculator</a></span>
       </div>
 
-      <a class="category-view" href="cars">
-        View all Car calculators →
-      </a>
+      <a class="category-view" href="cars"><span>View all Car calculators →</span></a>
 
     </div>
 
@@ -171,7 +166,7 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
 <span><a href="solar-battery-payback-calculator">Solar Battery Payback Calculator</a></span>
 <span><a href="battery-backup-runtime-calculator">Battery Backup &amp; Runtime Calculator</a></span>
 <span><a href="heat-pump-vs-gas-furnace-calculator">Heat Pump vs Gas Furnace Calculator</a></span></div>
-<a class="category-view" href="energy">View all Energy calculators →</a></div></div></section>
+<a class="category-view" href="energy"><span>View all Energy calculators →</span></a></div></div></section>
 <section class="category category-business" id="business">
   <div class="container">
 
@@ -197,9 +192,7 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
         <span><a href="texas-employer-payroll-calculator">Texas Employer Payroll Calculator</a></span>
       </div>
 
-      <a class="category-view" href="business">
-        View all Business calculators →
-      </a>
+      <a class="category-view" href="business"><span>View all Business calculators →</span></a>
 
     </div>
 
@@ -209,7 +202,7 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
 <section class="category category-ai" id="ai"><div class="container"><div class="category-card">
 <div class="category-card-heading"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5.5" y="5.5" width="13" height="13" rx="2"></rect><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"></rect><path d="M9 2.7v2.8m6-2.8v2.8M9 18.5v2.8m6-2.8v2.8M2.7 9h2.8m-2.8 6h2.8m13-6h2.8m-2.8 6h2.8"></path></svg></span><h2>AI</h2></div>
 <div class="category-calculators"><span><a href="ai-roi-calculator">AI ROI Calculator</a></span>
-<span><a href="ai-token-cost-calculator">AI Token Cost Calculator</a></span></div><a class="category-view" href="ai">View all AI calculators →</a></div></div></section>
+<span><a href="ai-token-cost-calculator">AI Token Cost Calculator</a></span></div><a class="category-view" href="ai"><span>View all AI calculators →</span></a></div></div></section>
 <section class="category category-investing" id="investing">
   <div class="container">
 
@@ -250,15 +243,13 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
         <span><a href="dividend-income-calculator">Dividend Income Calculator</a></span>
       </div>
 
-      <a class="category-view" href="investing">
-        View all Investing calculators →
-      </a>
+      <a class="category-view" href="investing"><span>View all Investing calculators →</span></a>
 
     </div>
 
   </div>
 </section>
-<section class="category category-metals" id="metals"><div class="container"><div class="category-card"><div class="category-card-heading"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" focusable="false"><path d="M6 5.5h12l4 8H2l4-8Z" fill="#e6b94e"/><path d="M2 13.5h20v2.8l-2.5 2.2h-15L2 16.3v-2.8Z" fill="#b67a19"/><path d="M7.5 7.6h9l1.8 3.7H5.7l1.8-3.7Z" fill="#f8d77c" stroke-width=".65"/></svg></span><h2>Metals</h2></div><div class="category-calculators"><span><a href="gold-calculator">Gold Calculator</a></span><span><a href="scrap-gold-calculator">Scrap Gold Calculator</a></span><span><a href="silver-calculator">Silver Calculator</a></span><span><a href="scrap-silver-calculator">Scrap Silver Calculator</a></span><span><a href="platinum-calculator">Platinum Calculator</a></span><span><a href="palladium-calculator">Palladium Calculator</a></span><span><a href="copper-calculator">Copper Calculator</a></span></div><a class="category-view" href="metals">View all Metals calculators →</a></div></div></section>
+<section class="category category-metals" id="metals"><div class="container"><div class="category-card"><div class="category-card-heading"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" focusable="false"><path d="M6 5.5h12l4 8H2l4-8Z" fill="#e6b94e"/><path d="M2 13.5h20v2.8l-2.5 2.2h-15L2 16.3v-2.8Z" fill="#b67a19"/><path d="M7.5 7.6h9l1.8 3.7H5.7l1.8-3.7Z" fill="#f8d77c" stroke-width=".65"/></svg></span><h2>Metals</h2></div><div class="category-calculators"><span><a href="gold-calculator">Gold Calculator</a></span><span><a href="scrap-gold-calculator">Scrap Gold Calculator</a></span><span><a href="silver-calculator">Silver Calculator</a></span><span><a href="scrap-silver-calculator">Scrap Silver Calculator</a></span><span><a href="platinum-calculator">Platinum Calculator</a></span><span><a href="palladium-calculator">Palladium Calculator</a></span><span><a href="copper-calculator">Copper Calculator</a></span></div><a class="category-view" href="metals"><span>View all Metals calculators →</span></a></div></div></section>
 <section class="category category-crypto" id="crypto">
   <div class="container">
 
@@ -309,9 +300,7 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
         <span><a href="crypto-average-price-calculator">Crypto Average Price Calculator</a></span>
       </div>
 
-      <a class="category-view" href="crypto">
-        View all Crypto calculators →
-      </a>
+      <a class="category-view" href="crypto"><span>View all Crypto calculators →</span></a>
 
     </div>
 
@@ -350,9 +339,7 @@ h1.hero-visual{max-width:none;margin:0;font-size:inherit;line-height:inherit;let
         <span><a href="prop-firm-payout-calculator">Prop Firm Payout Calculator</a></span>
       </div>
 
-      <a class="category-view" href="trading">
-        View all Trading calculators →
-      </a>
+      <a class="category-view" href="trading"><span>View all Trading calculators →</span></a>
 
     </div>
 
