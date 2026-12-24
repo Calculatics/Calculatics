@@ -17,3 +17,14 @@
 .calculator-share-actions button:first-child{background:var(--text);color:var(--surface)}
 .calculator-share-status:empty{display:none}
 @media(max-width:480px){.calculator-share-body{padding:0 12px 12px}.calculator-share-preview{padding:10px}}
+
+/* Keep sharing directly below the results in both single- and two-column layouts. */
+.calc-page .calculator-result-stack{min-width:0;align-self:start;width:100%}
+.calc-page .calculator-result-stack > .outlined-results{margin-bottom:0}
+.calc-page .calculator-result-stack > .calculator-share{margin:12px 0 0;max-width:none}
+.position-workspace > .calculator-result-stack{order:1}
+@media(min-width:800px){
+  .calc-page .calculator-result-stack:has(> .results){position:sticky;top:88px}
+  .calc-page .calculator-result-stack > .results{position:static}
+  .calc-page .calculator-result-stack:has(> .calculator-share[open]){position:static}
+}

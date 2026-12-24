@@ -38,7 +38,7 @@
     if(!document.querySelector("main.calc-page h1"))return;
     if(!/^https:\/\/calculatics\.com\/[a-z0-9-]+-calculator$/.test(document.querySelector('link[rel="canonical"]')?.getAttribute("href")||""))return;
     const script=document.createElement("script");
-    script.src="/calculator-share.js?v=20261223";document.head.append(script);
+    script.src="/calculator-share.js?v=20261224";document.head.append(script);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",loadCalculatorShare,{once:true});else loadCalculatorShare();
 })();

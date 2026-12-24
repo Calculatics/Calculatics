@@ -35,7 +35,7 @@
   };
 
   const style = document.createElement("link");
-  style.rel = "stylesheet"; style.href = "/calculator-share.css?v=20261223";
+  style.rel = "stylesheet"; style.href = "/calculator-share.css?v=20261224";
   document.head.append(style);
 
   const details = document.createElement("details");
@@ -75,6 +75,14 @@
     }
   }));
   render("card");
-  const container = heading.closest(".container") || main;
-  container.append(details);
+  const results = main.querySelector(".outlined-results");
+  if (results) {
+    // Keep the results and share panel together in the existing responsive layout.
+    const stack = document.createElement("div");
+    stack.className = "calculator-result-stack";
+    results.before(stack);
+    stack.append(results, details);
+  } else {
+    (heading.closest(".container") || main).append(details);
+  }
 })();
